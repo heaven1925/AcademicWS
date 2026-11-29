@@ -1,0 +1,154 @@
+% Paper 01 -- MDPI article. Template: templates/mdpi. Content is the same as LaTeX/main.tex (IEEE).
+\documentclass[applsci,article,submit,moreauthors]{Definitions/mdpi}
+
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+%=================================================================
+% Paper-specific packages and definitions (carried over from LaTeX/preamble.tex)
+\usepackage{listings}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+
+\graphicspath{{figures/}}
+\newenvironment{figbleed}{\noindent\hspace*{-\extralength}\begin{minipage}{\fulllength}\centering}{\end{minipage}}
+
+\newcommand{\halfbullet}{\tikz[baseline=-0.55ex]{\draw (0,0) circle (0.45ex); \fill (0,0) -- (90:0.45ex) arc (90:270:0.45ex) -- cycle;}}
+
+\lstdefinestyle{ccode}{
+  language=C,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!60},
+  numbers=left, numberstyle=\tiny, numbersep=4pt, xleftmargin=1.4em,
+  frame=tb, framesep=2pt, columns=fullflexible, keepspaces=true,
+  breaklines=true, captionpos=b, aboveskip=4pt, belowskip=0pt,
+  abovecaptionskip=4pt, belowcaptionskip=0pt
+}
+\lstdefinestyle{cexcerpt}{
+  language=C,
+  basicstyle=\ttfamily\fontsize{6}{7}\selectfont,
+  keywordstyle=\bfseries, commentstyle=\itshape\color{black!60},
+  frame=single, framesep=2pt, rulecolor=\color{black!40}, numbers=none,
+  columns=fullflexible, keepspaces=true, xleftmargin=0pt, aboveskip=0pt, belowskip=0pt
+}
+
+% Shared TikZ styles: handwritten (blue), model-generated (green), infrastructure (gray).
+\tikzset{
+  blk/.style={draw, rounded corners=1.5pt, align=center, inner sep=2pt, font=\scriptsize},
+  hand/.style={blk, fill=blue!10},
+  gen/.style={blk, fill=green!15},
+  infra/.style={blk, fill=black!8},
+  part/.style={blk, fill=yellow!30, minimum height=5mm},
+  storebg/.style={draw, rounded corners=2pt, fill=yellow!8},
+  grp/.style={draw, densely dashed, rounded corners=2pt, inner sep=2mm},
+  lbl/.style={font=\tiny, inner sep=1pt},
+  arr/.style={-{Stealth[length=3pt]}, semithick},
+  rd/.style={arr, densely dashed},
+}
+
+%=================================================================
+% Front matter (from LaTeX/metadata.tex)
+\Title{A Lifecycle-Oriented Model-Based and Component-Based Software Development Approach for Real-Time Embedded Systems}
+
+\newcommand{\orcidauthorA}{0000-0001-5680-1227}
+\newcommand{\orcidauthorB}{0000-0001-7247-4545}
+
+\Author{Atakan Ertekin *\orcidA{} and Mustafa Engin \orcidB{}}
+
+\AuthorNames{Atakan Ertekin and Mustafa Engin}
+
+% Single affiliation: \address[1] prints it without a number; the co-author's e-mail follows the affiliation.
+\address[1]{%
+Mechatronics Engineering, Faculty of Science, Ege University, 35040 Izmir, T\"{u}rkiye; mustafa.engin@ege.edu.tr}
+
+\corres{Correspondence: atakanertekinn@gmail.com}
+
+\abstract{Real-time embedded control software increasingly combines control logic generated through model-based development with manually developed software that follows component-based development. This paper proposes a lifecycle-oriented software development approach that integrates both within one real-time architecture and one traceable chain from requirements to continuous-integration quality gates. The architecture separates hardware-related, model-based, and application software, connects them through a shared data interface, and confines the model-generated code behind a wrapper. The approach is demonstrated on an Ackermann-steering-based electronic differential running on an embedded real-time operating system, where runtime traces, driving scenarios, and requirements-based verification evidence support its feasibility.}
+
+\keyword{Embedded software architecture; mechatronics; model-based development; real-time operating systems; software development life cycle}
+
+%=================================================================
+\begin{document}
+
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-approach}
+\input{sections/04-implementation}
+\input{sections/05-case-study}
+\input{sections/06-evaluation}
+\input{sections/07-discussion}
+\input{sections/08-conclusion}
+
+%=================================================================
+% Back matter (MDPI template order).
+\vspace{6pt}
+
+\authorcontributions{Conceptualization, A.E. and M.E.; methodology, A.E.; software, A.E.; validation, A.E.; writing---original draft preparation, A.E.; writing---review and editing, M.E.; supervision, M.E. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+\institutionalreview{Not applicable.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{The data supporting the findings of this study are available from the corresponding author upon reasonable request.}
+
+\acknowledgments{This article is based on the master's thesis of A.E., supervised by M.E., at the Graduate School of Natural and Applied Sciences, Ege University~\cite{ertekin2026thesis}. During the preparation of this manuscript, the authors used generative AI tools for the purposes of language editing, text revision, and LaTeX formatting. The authors have reviewed and edited the output and take full responsibility for the content of this publication.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\abbreviations{Abbreviations}{%
+The following abbreviations are used in this manuscript:\\
+
+\noindent
+\begin{tabular}{@{}ll}
+ADC     & Analog-to-digital conversion\\
+ASW     & Application Software\\
+AUTOSAR & AUTomotive Open System ARchitecture\\
+BSW     & Basic Software\\
+CAN     & Controller area network\\
+CBD     & Component-Based Development\\
+CCN     & Cyclomatic complexity number\\
+CI      & Continuous integration\\
+CI/CD   & Continuous integration and continuous delivery\\
+CPU     & Central processing unit\\
+E/E     & Electrical/electronic\\
+ERT     & Embedded real-time\\
+HAL     & Hardware abstraction layer\\
+HIL     & Hardware-in-the-loop\\
+MBD     & Model-Based Development\\
+MBSW    & Model-Based Software\\
+OOC     & Object-oriented C\\
+OSM     & Operating-system orchestrator\\
+PWM     & Pulse-width modulation\\
+RTE     & Runtime Environment\\
+RTOS    & Real-time operating system\\
+SM      & State manager\\
+SSS     & Shared Signal Store\\
+UTR     & Unit-test requirement\\
+WCET    & Worst-case execution time
+\end{tabular}
+}
+
+%=================================================================
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+% The style (Definitions/mdpi.bst) is set by mdpi.cls; a second \bibliographystyle is a BibTeX error.
+\bibliography{references}
+
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}

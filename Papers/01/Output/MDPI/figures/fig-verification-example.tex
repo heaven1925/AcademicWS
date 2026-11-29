@@ -1,0 +1,42 @@
+% !TEX root = ../main.tex
+% One requirement traced through the lifecycle. Requirement: thesis Appendix B (REQ-BRKP-13);
+% implementation: thesis Appendix F (BrakeProcessor.c); gates/stages: thesis Table 4.1, Fig. 4.36.
+\begin{minipage}[t]{0.235\textwidth}
+  \vspace{0pt}
+  {\scriptsize\textbf{(a) Component requirement}}\\[1pt]
+  \fbox{\parbox{0.93\linewidth}{\scriptsize\raggedright
+    \textbf{REQ-BRKP-13.} Between two consecutive cycles, the change of the brake command
+    shall not exceed \texttt{slew\_up\_per\_tick} when increasing and
+    \texttt{slew\_down\_per\_tick} when decreasing; the result shall be clamped to $[0,1]$.\\[2pt]
+    $\rightarrow$ unit-test requirement \textbf{UTR-BRKP-13}}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+  \vspace{0pt}
+  {\scriptsize\textbf{(b) Implementation (excerpt)}}\\[1pt]
+  \lstinputlisting[style=cexcerpt]{figures/code/apply_slew.c}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+  \vspace{0pt}
+  {\scriptsize\textbf{(c) Unit test (illustrative)}}\\[1pt]
+  \lstinputlisting[style=cexcerpt]{figures/code/test_slew.c}
+\end{minipage}
+
+\vspace{2mm}
+\begin{tikzpicture}[node distance=6mm]
+  \tikzset{
+    stage/.style={blk, fill=black!8, text width=24mm, minimum height=6mm, font=\scriptsize\bfseries},
+    gate/.style={font=\scriptsize, align=center, text width=26mm, inner sep=1pt},
+  }
+  \node[font=\scriptsize\bfseries, anchor=south west] (lbl) at (0,0) {(d) CI pipeline};
+  \node[stage, anchor=north west] (b) at (0,-2mm) {build};
+  \node[stage, right=of b] (t) {test};
+  \node[stage, right=of t] (a) {analyze};
+  \node[stage, right=of a] (r) {report};
+  \node[stage, right=of r] (d) {deploy};
+  \foreach \x/\y in {b/t, t/a, a/r, r/d} \draw[arr] (\x) -- (\y);
+  \node[gate, below=0.8mm of b] {same Makefile targets\\ in Docker image};
+  \node[gate, below=0.8mm of t] {CUnit: all tests pass};
+  \node[gate, below=0.8mm of a] {Cppcheck: 0 errors\\ Lizard: CCN max.\ $< 24$, mean $< 20$};
+  \node[gate, below=0.8mm of r] {gcovr: line $> 90\,\%$,\\ branch $> 70\,\%$};
+  \node[gate, below=0.8mm of d] {HTML reports published};
+\end{tikzpicture}

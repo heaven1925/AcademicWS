@@ -1,0 +1,66 @@
+A Lifecycle-Oriented Model-Based and Component-Based Software Development Approach for Real-Time Embedded Systems
+
+Can model-generated control logic and manually developed component-based embedded software be systematically integrated within a real-time software architecture?
+
+Proposed Approach
+Generic hybrid embedded software architecture
+
+↓
+
+Reference Implementation
+FreeRTOS + handwritten C + model-generated C
+
+↓
+
+Case Study
+Ackermann-based Electronic Differential
+
+↓
+
+Evaluation
+Real-time execution + functional scenarios + verification evidence
+
+Böylece paper'ın nihai iskeleti
+
+Abstract
+Index Terms
+
+I. INTRODUCTION
+
+II. RELATED WORK
+    A. Model-Based Development in Embedded Systems
+    B. Component-Based Embedded Software Architectures
+    C. Hybrid Development Approaches for Real-Time Systems
+
+III. PROPOSED HYBRID EMBEDDED SOFTWARE ARCHITECTURE
+    A. Architectural Design Principles
+    B. Layered Software Architecture
+    C. Component Interaction and Data Exchange
+    D. Real-Time Execution Model
+
+IV. REFERENCE IMPLEMENTATION
+    A. Implementation Environment
+    B. Component-Based Software Implementation
+    C. Model-Based Software Integration
+    D. RTOS-Based Scheduling and Synchronization
+
+V. CASE STUDY: ELECTRONIC DIFFERENTIAL CONTROL
+    A. Electronic Differential Control Model
+    B. Model-Based Control Implementation
+    C. Mapping to the Proposed Architecture
+
+VI. EXPERIMENTAL SETUP AND EVALUATION
+    A. Experimental Setup
+    B. Real-Time Execution Evaluation
+    C. Functional Scenario Evaluation
+    D. Verification Evidence
+
+VII. RESULTS AND DISCUSSION
+    A. Architectural Integration
+    B. Real-Time Behavior
+    C. Modularity and Separation of Concerns
+    D. Limitations and Generalizability
+
+VIII. CONCLUSION
+
+REFERENCES

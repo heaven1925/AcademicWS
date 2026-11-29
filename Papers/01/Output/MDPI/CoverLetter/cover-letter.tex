@@ -1,0 +1,61 @@
+% Cover letter for the Applied Sciences submission of Paper 01.
+% Built by tools/mdpi-submission.ps1 into Submission/upload/CoverLetter/cover-letter.pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage[top=16mm,bottom=16mm,left=20mm,right=20mm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+
+\newcommand{\papertitle}{A Lifecycle-Oriented Model-Based and Component-Based Software Development Approach for Real-Time Embedded Systems}
+
+\begin{document}
+
+\begin{flushright}
+24 November 2026
+\end{flushright}
+
+\textbf{To:} The Editor, \emph{Applied Sciences} (MDPI)
+
+\textbf{Re:} Submission of the manuscript ``\papertitle''
+
+\vspace{4pt}
+Dear Editor,
+
+On behalf of my co-author, Mustafa Engin, I submit our manuscript ``\papertitle'' for consideration as an Article in \emph{Applied Sciences}, section Computing and Artificial Intelligence.
+
+Embedded control software in vehicles and mechatronic products increasingly combines control logic generated from models with manually developed, component-based software for hardware access, operating-system integration, and application rules. Industrial frameworks such as AUTOSAR support this combination, but their tooling and configuration effort is often not justified for microcontroller-scale systems. Existing work usually addresses one or two aspects in isolation (model implementation, automotive architectures, timing, or continuous integration) rather than all of them within one development process.
+
+Our manuscript proposes such a process. Its main contributions are:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item a V-Model-oriented lifecycle that carries model-generated and manually developed software through one traceable chain, from requirements to continuous-integration quality gates;
+  \item a layered real-time architecture (Basic, Model-Based, and Application Software) that separates the two software origins through explicit functional ownership;
+  \item a data-exchange and execution model with a single-writer shared signal store, consistent snapshots, periodic task release from a common time base, and a wrapper that adapts the task period to the model sample time;
+  \item a reference implementation on an STM32F407 microcontroller with FreeRTOS that uses only primitives available in common real-time operating systems.
+\end{enumerate}
+
+The approach is demonstrated on an Ackermann-based electronic differential. Runtime traces recorded with SEGGER SystemView, eighteen predefined driving scenarios, and requirements-based verification evidence from a continuous-integration pipeline support its feasibility. We state the scope explicitly in the manuscript: the evidence establishes feasibility in one case study and is not presented as a schedulability proof or a comparative performance study.
+
+We believe the manuscript fits the scope of \emph{Applied Sciences}, which publishes applied research across engineering disciplines. It addresses a practical engineering problem: how to integrate generated and handwritten software in resource-constrained real-time control systems. The proposed method can be applied with common, open tooling by practitioners in automotive, mechatronic, and industrial embedded systems, and it connects software engineering, real-time systems, and vehicle control.
+
+The manuscript is based on the first author's master's thesis (Ege University, 2026; in Turkish), which is cited in the manuscript; the article generalizes that work into a lifecycle-oriented development approach. The manuscript has not been submitted previously to any MDPI journal.
+
+We confirm that neither the manuscript nor any parts of its content are currently under consideration for publication with or published in another journal.
+
+All authors have approved the manuscript and agree with its submission to \emph{Applied Sciences}.
+
+Thank you for considering our manuscript. We look forward to hearing from you.
+
+Sincerely,
+
+\vspace{8pt}
+\textbf{Atakan Ertekin} (corresponding author), on behalf of Atakan Ertekin and Mustafa Engin\\
+Mechatronics Engineering, Faculty of Science, Ege University, 35040 Izmir, T\"{u}rkiye\\
+\href{mailto:atakanertekinn@gmail.com}{atakanertekinn@gmail.com} \textperiodcentered{} ORCID \href{https://orcid.org/0000-0001-5680-1227}{0000-0001-5680-1227}
+
+\end{document}

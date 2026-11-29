@@ -1,0 +1,69 @@
+% !TEX root = ../main.tex
+% Source: References/content/V_Case_Study_Electronic_Differential_Control.md; thesis Sections 3.1,
+% 3.4, 4.2-4.4, Figs. 3.1, 4.4, Appendix E (generated code: L = 2.7 m, W/2 = 0.8 m)
+\section{Case Study: Electronic Differential Control}\label{sec:case}
+
+The approach is applied to an electronic differential as follows. The control law is developed as a Simulink model and integrated as MBSW; the acquisition and conditioning of the driver inputs are implemented as manually developed BSW and ASW components; and all parts are integrated, scheduled, and verified according to the lifecycle, architecture, and execution model proposed above.
+
+\subsection{Electronic Differential Control Model}\label{sec:case-model}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\columnwidth]{ackermann-geometry}
+  \caption{Ackermann-based electronic differential model used as the case study: turning radius $R$, track width $W$, wheelbase $L$, and front-wheel steering angles $\delta_L$, $\delta_R$ about the instantaneous center of rotation. Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:ackermann}
+\end{figure}
+In a vehicle with independently driven wheels, an electronic differential replaces the mechanical differential by computing a separate speed reference for each driven wheel~\cite{ehsani2018modern,haddoun2008modeling}. During a turn, the inner and outer wheels travel on arcs of different radii and therefore require different speeds. The case study uses Ackermann steering geometry~\cite{rajamani2012vehicle,gillespie1992fundamentals} to model this relationship (Figure~\ref{fig:ackermann}). For a central reference steering angle $\delta \neq 0$ and wheelbase $L$, the turning radius about the instantaneous center of rotation is
+\begin{equation}
+  R = \frac{L}{\tan\lvert\delta\rvert}.
+  \label{eq:radius}
+\end{equation}
+With track width $W$, the inner and outer wheels follow radii $R \mp W/2$, and for a vehicle speed $v$ their speed references are
+\begin{equation}
+  v_{\mathrm{in}} = v\,\frac{R - W/2}{R}, \qquad
+  v_{\mathrm{out}} = v\,\frac{R + W/2}{R}.
+  \label{eq:wheelspeed}
+\end{equation}
+For $\delta = 0$, the radius is unbounded and $v_{\mathrm{in}} = v_{\mathrm{out}} = v$. Combining~\eqref{eq:radius} and~\eqref{eq:wheelspeed} gives the wheel-speed difference
+\begin{equation}
+  \Delta v = v_{\mathrm{out}} - v_{\mathrm{in}} = \frac{v\,W\tan\lvert\delta\rvert}{L},
+  \label{eq:diff}
+\end{equation}
+which grows linearly with the vehicle speed and with the tangent of the steering angle and is used to interpret the scenario results. The Ackermann relationship is an established kinematic model and is not claimed as a contribution; it provides a compact but meaningful real-time control function with continuous inputs, nonlinear processing, and multiple outputs.
+
+\subsection{Model-Based Control Implementation}\label{sec:case-impl}
+The equations were implemented in Simulink as conditionally executed subsystems for positive, negative, and zero steering angle, with the vehicle-speed reference $v$ (km/h) and the steering angle $\delta$ (degrees) as single-precision root inputs, the two wheel-speed references as root outputs, and the vehicle parameters embedded as constants ($L = 2.7$~m, $W = 1.6$~m). The generated step function evaluates the sign of $\delta$ and computes~\eqref{eq:radius} and~\eqref{eq:wheelspeed} accordingly; scheduling, hardware access, and data synchronization remain with the wrapper and the surrounding components.
+
+\subsection{Mapping to the Proposed Approach}\label{sec:case-mapping}
+Table~\ref{tab:mapping} shows how the case study instantiates the example configuration of Table~\ref{tab:tasks}: every row has a concrete counterpart, and no communication path outside the SSS is introduced. The ASW processors condition their inputs by normalization, dead band, optional low-pass filtering, slew-rate limiting, clamping, and, for steering, a scalar Kalman filter. The orchestration components run in a fixed-phase 10~ms cycle with \texttt{vTaskDelayUntil()}, and all RTOS objects are statically allocated.
+
+\begin{table}[t]
+  \caption{Mapping of the Example Configuration to the Case Study}
+  \label{tab:mapping}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{1.25cm} >{\raggedright\arraybackslash}p{6.8cm}@{}}
+    \toprule
+    Element & Case-study realization (executing task) \\
+    \midrule
+    BSW      & \texttt{AnalogSignalAdapter}, ADC via STM32 HAL (BSW task) \\
+    MBSW     & Simulink Ackermann model and wrapper (MBSW task) \\
+    ASW      & \texttt{SteeringAngleProcessor}, \texttt{GasProcessor}, \texttt{BrakeProcessor}; conditioning (ASW task), speed shaping (MBSW task) \\
+    SSS      & \texttt{SharedSignalStore}: raw, processed, command partitions \\
+    SM/OSM   & \texttt{ECUStateManager}, \texttt{OSManager} (SM task) \\
+    Platform & FreeRTOS with static allocation; STM32F407VG \\
+    Tracing  & SEGGER SystemView, on-line variable monitoring \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Runtime Integration}\label{sec:case-runtime}
+Figure~\ref{fig:sequence} summarizes how the approach is realized at runtime and shows the decoupling of ownership and execution context (P6). The speed-shaping runnables convert the throttle command into a vehicle-speed reference through a first-order lag and apply brake- and drag-dependent deceleration to it. They are owned by the ASW components \texttt{GasProcessor} and \texttt{BrakeProcessor}, which define their behavior and requirements, but they execute in the MBSW task, so that every speed update shares the time base of the model step; their outputs are written through the processed partition. One cycle thus traverses the three integration boundaries of the approach: \emph{hardware-to-software}, where BSW publishes the potentiometer signals as raw data; \emph{software-to-model}, where MBSW reads the conditioned commands, runs speed shaping and the wrapper, and publishes the processed outputs; and \emph{model-to-application}, where ASW consumes raw and processed signals and publishes the commands for the next cycle.
+
+\begin{figure}[t]
+  \begin{figbleed}
+  \includegraphics[width=0.85\fulllength]{runtime-sequence}
+  \end{figbleed}
+  \caption{Runtime integration in the case study. The timer service triggers the BSW, MBSW, and ASW tasks; the MBSW task executes the wrapper, the model-generated controller, and the ASW-owned speed-shaping runnables (\texttt{ruSpeedLag}, \texttt{ruApplyOnSpeed}); all tasks exchange raw, processed, and command signals through the SSS (mutex-protected writes, snapshot reads). Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:sequence}
+\end{figure}

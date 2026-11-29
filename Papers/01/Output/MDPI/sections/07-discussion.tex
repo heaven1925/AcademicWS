@@ -1,0 +1,54 @@
+% !TEX root = ../main.tex
+% Source: References/content/VII_Results_and_Discussion.md; thesis Chapters 5-6
+\section{Results and Discussion}\label{sec:discussion}
+
+\subsection{Integration Within the Development Approach}\label{sec:disc-integration}
+The proposed approach establishes a common development lifecycle and an explicit architectural integration contract for model-generated and manually developed component-based software. This contract specifies functional ownership, data-exchange interfaces, execution contexts, and model integration boundaries, while the lifecycle links these decisions to requirements and verification activities. The reference implementation demonstrates how these elements can coexist in a single embedded control system.
+
+Within the evaluated electronic-differential case study, the runtime observations, functional scenarios, and representative component-level verification artifacts support the feasibility of the proposed integration approach. They do not establish superiority over alternative engineering processes or execution platforms.
+
+\subsection{Real-Time Behavior}\label{sec:disc-rt}
+The execution model explicitly defines task periods, priorities, release mechanisms, and synchronization boundaries. This allows established timing-analysis and schedulability methods to be applied when an application requires them, provided that the complete task set and relevant blocking and release effects are included.
+
+In the reference implementation, SystemView traces illustrate the observed task organization. They do not establish quantitative timing bounds or a formal real-time guarantee. The primary focus is the development and integration approach rather than a schedulability proof (Table~\ref{tab:rtevidence}).
+
+\subsection{Modularity and Separation of Concerns}\label{sec:disc-modularity}
+The architecture localizes change: hardware interaction in BSW, the control model in MBSW and its wrapper, and application rules in ASW. Code generation alone does not yield such modularity; it results from the surrounding interface and runtime design, and the lifecycle reinforces it through component-level requirements and tests.
+
+\subsection{Limitations}\label{sec:disc-limits}
+The evidence is limited to one embedded control case study and establishes feasibility rather than general effectiveness. The work does not quantify performance improvements over competing development approaches, development time or cost reductions, or portability across different RTOS and microcontroller platforms. Formal real-time guarantees, hardware-in-the-loop (HIL) validation, and systematic system-level fault injection are outside the reported evaluation. Detailed requirements-to-test evidence is shown for one representative component, and the architecture is AUTOSAR-inspired rather than AUTOSAR-conformant. Further case studies and comparative evaluations are needed to assess these properties.
+
+\subsection{Answer to the Research Question}\label{sec:disc-rq}
+Within the evaluated implementation, the evidence supports the feasibility of integrating model-generated control logic and manually developed component-based embedded software within a real-time software architecture through a lifecycle-oriented development approach, provided that the approach explicitly defines:
+{\renewcommand{\labelenumi}{(\roman{enumi})}%
+\begin{enumerate}
+  \item the functional ownership of the software layers and its mapping to execution contexts;
+  \item the lifecycle and wrapper behavior of the model;
+  \item the RTOS execution and synchronization rules;
+  \item the ownership and consistency of shared data; and
+  \item trace links from requirements to verification evidence.
+\end{enumerate}}
+Accordingly, the electronic differential provides one implementation example of this pattern. Other periodically executed control models may be integrated under the same architectural rules, but broader effectiveness remains to be evaluated in additional systems.
+
+\subsection{Comparison With Existing Approaches}\label{sec:disc-comparison}
+Table~\ref{tab:comparison} compares the approach with two representative integration styles. AUTOSAR offers a comprehensive integration framework, with a configuration and tooling effort aimed at large automotive programs~\cite{autosar2025classic}; model-implementation approaches preserve model semantics on the platform~\cite{caspi2003simulink,dinatale2010synthesis} but leave manually developed components and the lifecycle out of scope. The proposed approach lies between the two: a lightweight integration architecture for microcontroller-scale systems that covers the lifecycle up to CI evidence, at the price of a narrower evidence base.
+
+\begin{table}[t]
+  \caption{Comparison With Representative Integration Styles}
+  \label{tab:comparison}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{2.05cm}@{}}
+    \toprule
+    Aspect & AUTOSAR Classic~\cite{autosar2025classic} & Model implementation~\cite{caspi2003simulink,dinatale2010synthesis} & This work \\
+    \midrule
+    Integration boundary & RTE, component ports & semantics-preserving code & wrapper and SSS \\
+    Data exchange & sender/receiver via RTE & inter-task buffers & single-writer snapshot store \\
+    Execution & OS tasks with mapped runnables & multitask or time-triggered & timer-released periodic tasks \\
+    Lifecycle and CI & external (process standards) & not in scope & V-Model chain to CI gates \\
+    Tooling characteristics & extensive configuration toolchain & model and code-generation tools & Makefiles, CI, open tools \\
+    Evidence & industrial adoption & model and platform level & one case study \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,53 @@
+% !TEX root = main.tex
+% IEEE conference package set. Do not change margins, fonts or spacing (IEEE rule).
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+
+% Paper-specific packages
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+
+\graphicspath{{figures/}}
+
+\newcommand{\halfbullet}{\tikz[baseline=-0.55ex]{\draw (0,0) circle (0.45ex); \fill (0,0) -- (90:0.45ex) arc (90:270:0.45ex) -- cycle;}}
+
+\lstdefinestyle{ccode}{
+  language=C,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!60},
+  numbers=left, numberstyle=\tiny, numbersep=4pt, xleftmargin=1.4em,
+  frame=tb, framesep=2pt, columns=fullflexible, keepspaces=true,
+  breaklines=true, captionpos=b, aboveskip=4pt, belowskip=0pt,
+  abovecaptionskip=4pt, belowcaptionskip=0pt
+}
+\lstdefinestyle{cexcerpt}{
+  language=C,
+  basicstyle=\ttfamily\fontsize{6}{7}\selectfont,
+  keywordstyle=\bfseries, commentstyle=\itshape\color{black!60},
+  frame=single, framesep=2pt, rulecolor=\color{black!40}, numbers=none,
+  columns=fullflexible, keepspaces=true, xleftmargin=0pt, aboveskip=0pt, belowskip=0pt
+}
+
+% Shared TikZ styles: handwritten (blue), model-generated (green), infrastructure (gray).
+\tikzset{
+  blk/.style={draw, rounded corners=1.5pt, align=center, inner sep=2pt, font=\scriptsize},
+  hand/.style={blk, fill=blue!10},
+  gen/.style={blk, fill=green!15},
+  infra/.style={blk, fill=black!8},
+  part/.style={blk, fill=yellow!30, minimum height=5mm},
+  storebg/.style={draw, rounded corners=2pt, fill=yellow!8},
+  grp/.style={draw, densely dashed, rounded corners=2pt, inner sep=2mm},
+  lbl/.style={font=\tiny, inner sep=1pt},
+  arr/.style={-{Stealth[length=3pt]}, semithick},
+  rd/.style={arr, densely dashed},
+}

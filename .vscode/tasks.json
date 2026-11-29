@@ -1,0 +1,94 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "build-paper-01",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}\\tools\\build.ps1\" \"${workspaceFolder}\\Papers\\01\\Output\\LaTeX\" -PublishTo \"${workspaceFolder}\\Papers\\01\\Output\\PDF\"",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "build-paper-01-blind",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}\\tools\\build.ps1\" \"${workspaceFolder}\\Papers\\01\\Output\\LaTeX\\main-blind.tex\" -PublishTo \"${workspaceFolder}\\Papers\\01\\Output\\PDF\"",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "preview-paper-01",
+			"type": "shell",
+			"command": "pdftoppm -png -r 70 \"${workspaceFolder}\\Papers\\01\\Output\\PDF\\main.pdf\" \"${workspaceFolder}\\Papers\\01\\Output\\LaTeX\\out\\preview\"",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "plot-scenarios-01",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"${workspaceFolder}\\Papers\\01\\Output\\LaTeX\\figures\\scripts\\plot_scenarios.py"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "build-mdpi-paper-v2",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools\\build.ps1 Papers\\01\\Output\\MDPI",
+			"problemMatcher": []
+		},
+		{
+			"label": "publish-mdpi-pdf-v2",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"New-Item -ItemType Directory -Force Papers\\01\\Output\\PDF\\MDPI | Out-Null; Copy-Item Papers\\01\\Output\\MDPI\\out\\main.pdf Papers\\01\\Output\\PDF\\MDPI\\main.pdf -Force; pdftoppm -png -r 70 -f 1 -l 1 Papers\\01\\Output\\MDPI\\out\\main.pdf Papers\\01\\Output\\MDPI\\out\\preview; Get-ChildItem Papers\\01\\Output\\PDF\\MDPI, Papers\\01\\Output\\MDPI\\out\\preview*\"",
+			"problemMatcher": []
+		},
+		{
+			"label": "build-mdpi-paper-rev3",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools\\build.ps1 Papers\\01\\Output\\MDPI",
+			"problemMatcher": []
+		},
+		{
+			"label": "check-pdf-renderers-rev3",
+			"type": "shell",
+			"command": "powershell -NoProfile -Command \"foreach ($t in 'pdftoppm','magick','gswin64c','mutool') { $c = Get-Command $t -ErrorAction SilentlyContinue; if ($c) { Write-Output ($t + ' => ' + $c.Source) } else { Write-Output ($t + ' => missing') } }\"",
+			"problemMatcher": []
+		},
+		{
+			"label": "publish-mdpi-rev4-artifacts",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$m='Papers\\01\\Output\\MDPI'; $p='Papers\\01\\Output\\PDF\\MDPI'; New-Item -ItemType Directory -Force -Path $p | Out-Null; Copy-Item -Force \"$m\\out\\main.pdf\" \"$p\\main.pdf\"; $tmp=\"$env:TEMP\\mdpi-rev-src\"; Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Path $tmp | Out-Null; Get-ChildItem -Path $m -Force | Where-Object { $_.Name -ne 'out' } | Copy-Item -Destination $tmp -Recurse -Force; Remove-Item -Force 'Papers\\01\\Output\\MDPI-revised.zip' -ErrorAction SilentlyContinue; Compress-Archive -Path \"$tmp\\*\" -DestinationPath 'Papers\\01\\Output\\MDPI-revised.zip'; Remove-Item -Recurse -Force $tmp; Get-Item \"$p\\main.pdf\", 'Papers\\01\\Output\\MDPI-revised.zip' | Select-Object Name, Length | Format-Table -AutoSize | Out-String\"",
+			"problemMatcher": []
+		},
+		{
+			"label": "publish-mdpi-rev5-artifacts",
+			"type": "shell",
+			"command": "$m='Papers\\01\\Output\\MDPI'; $p='Papers\\01\\Output\\PDF\\MDPI'; New-Item -ItemType Directory -Force -Path $p | Out-Null; Copy-Item -Force ($m+'\\out\\main.pdf') ($p+'\\main.pdf'); $tmp=Join-Path $env:TEMP 'mdpi-rev-src4'; Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Path $tmp | Out-Null; Get-ChildItem -Path $m -Force | Where-Object { $_.Name -ne 'out' } | Copy-Item -Destination $tmp -Recurse -Force; Remove-Item -Force 'Papers\\01\\Output\\MDPI-revised.zip' -ErrorAction SilentlyContinue; Compress-Archive -Path ($tmp+'\\*') -DestinationPath 'Papers\\01\\Output\\MDPI-revised.zip'; Remove-Item -Recurse -Force $tmp; Get-Item ($p+'\\main.pdf'), 'Papers\\01\\Output\\MDPI-revised.zip' | Select-Object Name, Length | Format-Table -AutoSize | Out-String",
+			"problemMatcher": []
+		},
+		{
+			"label": "mdpi-submission-01",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}\\tools\\mdpi-submission.ps1\" \"${workspaceFolder}\\Papers\\01\\Output\\MDPI\"",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "build-mdpi-paper-rev6",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools\\build.ps1 Papers\\01\\Output\\MDPI",
+			"problemMatcher": []
+		},
+		{
+			"label": "publish-mdpi-rev6-artifacts",
+			"type": "shell",
+			"command": "$m='Papers\\01\\Output\\MDPI'; $p='Papers\\01\\Output\\PDF\\MDPI'; Copy-Item -Force ($m+'\\out\\main.pdf') ($p+'\\main.pdf'); $tmp=Join-Path $env:TEMP 'mdpi-rev-src6'; Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Path $tmp | Out-Null; Get-ChildItem -Path $m -Force | Where-Object { $_.Name -ne 'out' } | Copy-Item -Destination $tmp -Recurse -Force; Remove-Item -Force 'Papers\\01\\Output\\MDPI-revised.zip' -ErrorAction SilentlyContinue; Compress-Archive -Path ($tmp+'\\*') -DestinationPath 'Papers\\01\\Output\\MDPI-revised.zip'; Remove-Item -Recurse -Force $tmp; (Get-Item ($p+'\\main.pdf')).LastWriteTime | Out-String",
+			"problemMatcher": []
+		}
+	]
+}

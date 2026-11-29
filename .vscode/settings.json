@@ -1,0 +1,44 @@
+{
+  // Default recipe = tools/build.ps1, so VS Code and terminal builds are identical.
+  "latex-workshop.latex.tools": [
+    {
+      "name": "aws-build",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "%WORKSPACE_FOLDER%/tools/build.ps1", "%DOC_EXT%"],
+      "env": {}
+    },
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-output-directory=%OUTDIR%", "%DOC%"],
+      "env": { "TEXINPUTS": "%WORKSPACE_FOLDER%/tools/tex//;" }
+    },
+    {
+      "name": "bibtex",
+      "command": "bibtex",
+      "args": ["%OUTDIR%/%DOCFILE%"],
+      "env": { "BSTINPUTS": "%WORKSPACE_FOLDER%/tools/tex//;" }
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    { "name": "AcademicWS build (tools/build.ps1)", "tools": ["aws-build"] },
+    { "name": "pdflatex -> bibtex -> pdflatex x2", "tools": ["pdflatex", "bibtex", "pdflatex", "pdflatex"] },
+    { "name": "pdflatex x2 (no bibliography)", "tools": ["pdflatex", "pdflatex"] }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.outDir": "%DIR%/out",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": false,
+  "latex-workshop.latex.autoClean.run": "never",
+  "latex-workshop.latex.clean.method": "glob",
+  "latex-workshop.latex.search.rootFiles.exclude": ["**/_original/**", "**/out/**"],
+  "latex-workshop.view.pdf.viewer": "tab",
+
+  "files.exclude": {
+    "**/out/*.aux": true,
+    "**/out/*.bbl": true,
+    "**/out/*.blg": true,
+    "**/out/*.synctex.gz": true
+  },
+  "files.encoding": "utf8"
+}

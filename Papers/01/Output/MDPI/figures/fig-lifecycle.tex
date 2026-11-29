@@ -1,0 +1,19 @@
+% !TEX root = ../main.tex
+% Lifecycle of the proposed approach (thesis Sections 3.3, 4.6, Figs. 3.6, 4.32-4.36, Appendices A-C).
+\begin{tikzpicture}[node distance=1.6mm]
+  \tikzset{st/.style={blk, fill=white, text width=24mm, minimum height=12mm, font=\footnotesize}}
+  \node[st] (s1) {(1) System requirements};
+  \node[st, right=of s1] (s2) {(2) Component requirements};
+  \node[st, right=of s2] (s3) {(3) Detailed design};
+  \node[st, right=of s3] (s4) {(4) Implementation};
+  \node[st, gen, right=of s4] (s5) {(5) MBD/CBD integration};
+  \node[st, hand, below=5mm of s5] (s6) {(6) Unit testing};
+  \node[st, infra, left=of s6] (s7) {(7) Static/ complexity analysis};
+  \node[st, infra, left=of s7] (s8) {(8) Coverage};
+  \node[st, infra, fill=black!18, left=of s8] (s9) {(9) CI / quality gates};
+  \foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5, s6/s7, s7/s8, s8/s9}
+    \draw[arr] (\a) -- (\b);
+  \draw[arr] (s5) -- (s6);
+  \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, semithick, densely dashed]
+    (s9.west) -- ++(-3.2mm,0) |- node[lbl, pos=0.25, rotate=90, above]{traceability} (s1.west);
+\end{tikzpicture}

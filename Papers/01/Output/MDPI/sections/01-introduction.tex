@@ -1,0 +1,21 @@
+% !TEX root = ../main.tex
+% Source: References/content/I_Introduction.md; thesis Sections 1.1-1.3.1
+\section{Introduction}\label{sec:intro}
+
+Software-intensive embedded control systems, particularly in the automotive domain, have grown considerably in size and functional scope, and their integration has become a central engineering concern~\cite{broy2006challenges,pretschner2007roadmap}. Such systems routinely combine software from two development paradigms. In Model-Based Development (MBD), control algorithms are designed and validated as executable models and transformed into C code~\cite{mathworks2025ecoder,schaefer2021future}; hardware abstraction, operating-system integration, diagnostics, and application rules are typically implemented as manually developed software following Component-Based Development (CBD). Industrial platforms such as AUTOSAR~\cite{autosar2025classic} support this combination at scale, but their tooling and configuration effort is not always justified for smaller microcontroller-based applications. Combining the two paradigms requires more than code generation: the model-generated software must be embedded in an architecture with explicit execution semantics, interfaces, and synchronization, and both kinds of software must pass through a common requirements-to-verification lifecycle, without coupling the model to hardware-specific or operating-system-specific details.
+
+This paper proposes a lifecycle-oriented software development approach for this setting. The approach does not define a new lifecycle; it applies a V-Model-oriented chain~\cite{forsberg1991relationship} from requirements to continuous-integration (CI) quality gates to both software origins, and it pairs this chain with a layered real-time architecture that separates model-generated from manually developed software and connects them through explicit interfaces and a periodic execution model.
+
+The implementation phase of the approach is carried out on an electronic differential for electric vehicles~\cite{ehsani2018modern,haddoun2008modeling}, which serves as the case study of this paper. This article is based on the first author's master's thesis~\cite{ertekin2026thesis}, from which the case study, the reference implementation, and the experimental results are taken; the development approach is presented here in a generalized form.
+
+The research question investigated in this paper is: \emph{Can model-generated control logic and manually developed component-based embedded software be integrated within a real-time software architecture through a lifecycle-oriented development approach?}
+
+The main contributions are:
+\begin{enumerate}
+  \item a lifecycle-oriented software development approach that carries model-generated and manually developed component-based software through one traceable chain, from requirements and component requirements through detailed design, implementation, and integration to unit testing, static and complexity analysis, coverage, and CI quality gates;
+  \item a layered real-time architecture that separates model-generated from manually developed software through explicit functional ownership, which is deliberately decoupled from the execution context of the operating system;
+  \item a data-exchange and execution model in which all software exchanges data through one shared store with single-writer partitions and consistent snapshots, all tasks are released periodically from a common time base, and a wrapper adapts the task period to the model sample time; and
+  \item a reference implementation that relies only on primitives available in common embedded real-time operating systems (RTOSs), namely periodic timers, binary semaphores, and mutexes, together with a case-study evaluation through runtime traces, driving scenarios, and requirements-based verification evidence.
+\end{enumerate}
+
+The proposal is put to the test on the electronic differential, which exercises every element of the approach, from the requirements of the model and the components to the evidence produced by the CI pipeline.

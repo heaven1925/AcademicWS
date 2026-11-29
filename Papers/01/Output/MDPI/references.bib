@@ -1,0 +1,409 @@
+% Paper 01 references (Definitions/mdpi.bst, MDPI ACS style). Only cited entries appear in the PDF.
+% DOIs and bibliographic data verified against Crossref (2026-11-24); entries without a DOI have
+% none registered (books by Addison-Wesley/Artech House/CMP, ISO standards, VDA model, web pages).
+% Journal names: ISO 4 abbreviations. Proceedings: booktitle without "Proc." (mdpi.bst adds
+% "In Proceedings of the"). Web sources: entry type www with url + urldate.
+% Never write the at-sign in comments: BibTeX reads it as the start of an entry.
+
+% ---- Thesis on which this article is based ---------------------------------------
+@mastersthesis{ertekin2026thesis,
+  author  = {A. Ertekin},
+  title   = {Development of an Electronic Differential Application for Real-Time Operating Systems},
+  school  = {Ege University, Graduate School of Natural and Applied Sciences},
+  address = {Izmir, T{\"u}rkiye},
+  year    = {2026},
+  note    = {(In Turkish)}
+}
+
+% ---- Automotive / embedded software engineering ------------------------------
+@inproceedings{broy2006challenges,
+  author    = {M. Broy},
+  title     = {Challenges in automotive software engineering},
+  booktitle = {28th International Conference on Software Engineering (ICSE)},
+  address   = {Shanghai, China},
+  year      = {2006},
+  pages     = {33--42},
+  doi       = {10.1145/1134285.1134292}
+}
+
+@inproceedings{pretschner2007roadmap,
+  author    = {A. Pretschner and M. Broy and I. H. Kr{\"u}ger and T. Stauner},
+  title     = {Software engineering for automotive systems: A roadmap},
+  booktitle = {Future of Software Engineering (FOSE '07)},
+  address   = {Minneapolis, MN, USA},
+  year      = {2007},
+  pages     = {55--71},
+  doi       = {10.1109/FOSE.2007.22}
+}
+
+@article{forsberg1991relationship,
+  author  = {K. Forsberg and H. Mooz},
+  title   = {The relationship of system engineering to the project cycle},
+  journal = {INCOSE Int. Symp.},
+  volume  = {1},
+  number  = {1},
+  pages   = {57--65},
+  year    = {1991},
+  doi     = {10.1002/j.2334-5837.1991.tb01484.x}
+}
+
+@www{autosar2025classic,
+  author  = {{AUTOSAR}},
+  title   = {{AUTOSAR} {Classic Platform}},
+  url     = {https://www.autosar.org/},
+  urldate = {19 October 2025}
+}
+
+@book{staron2017automotive,
+  author    = {M. Staron},
+  title     = {Automotive Software Architectures: An Introduction},
+  publisher = {Springer},
+  address   = {Cham, Switzerland},
+  year      = {2017},
+  doi       = {10.1007/978-3-319-58610-6}
+}
+
+@book{navet2008automotive,
+  editor    = {N. Navet and F. Simonot-Lion},
+  title     = {Automotive Embedded Systems Handbook},
+  publisher = {CRC Press},
+  address   = {Boca Raton, FL, USA},
+  year      = {2008},
+  doi       = {10.1201/9780849380273}
+}
+
+@techreport{iso26262,
+  author      = {{ISO}},
+  title       = {Road Vehicles---Functional Safety},
+  institution = {International Organization for Standardization},
+  address     = {Geneva, Switzerland},
+  type        = {Standard},
+  number      = {ISO 26262:2018},
+  year        = {2018}
+}
+
+@techreport{aspice31,
+  author      = {{VDA QMC Working Group 13}},
+  title       = {Automotive {SPICE} Process Assessment/Reference Model, Version 3.1},
+  institution = {Verband der Automobilindustrie (VDA) QMC},
+  address     = {Berlin, Germany},
+  year        = {2017}
+}
+
+% ---- Model-based development ---------------------------------------------------
+@www{mathworks2025ecoder,
+  author  = {{The MathWorks}},
+  title   = {Embedded {Coder} Documentation},
+  url     = {https://www.mathworks.com/help/ecoder/},
+  urldate = {19 October 2025}
+}
+
+@inproceedings{bringmann2008model,
+  author    = {E. Bringmann and A. Kr{\"a}mer},
+  title     = {Model-based testing of automotive systems},
+  booktitle = {1st International Conference on Software Testing, Verification, and Validation (ICST)},
+  address   = {Lillehammer, Norway},
+  year      = {2008},
+  pages     = {485--493},
+  doi       = {10.1109/ICST.2008.45}
+}
+
+@inproceedings{caspi2003simulink,
+  author    = {P. Caspi and A. Curic and A. Maignan and C. Sofronis and S. Tripakis and P. Niebert},
+  title     = {From {Simulink} to {SCADE/Lustre} to {TTA}: A layered approach for distributed embedded applications},
+  booktitle = {ACM SIGPLAN Conference on Languages, Compilers, and Tools for Embedded Systems (LCTES)},
+  address   = {San Diego, CA, USA},
+  year      = {2003},
+  pages     = {153--162},
+  doi       = {10.1145/780732.780754}
+}
+
+@article{dinatale2010synthesis,
+  author  = {M. {Di Natale} and L. Guo and H. Zeng and A. Sangiovanni-Vincentelli},
+  title   = {Synthesis of multitask implementations of {Simulink} models with minimum delays},
+  journal = {IEEE Trans. Ind. Inform.},
+  volume  = {6},
+  number  = {4},
+  pages   = {637--651},
+  year    = {2010},
+  doi     = {10.1109/TII.2010.2072511}
+}
+
+% ---- Component-based software ----------------------------------------------------
+@book{szyperski2002component,
+  author    = {C. Szyperski},
+  title     = {Component Software: Beyond Object-Oriented Programming},
+  edition   = {2nd},
+  publisher = {Addison-Wesley},
+  address   = {Boston, MA, USA},
+  year      = {2002}
+}
+
+@book{crnkovic2002building,
+  author    = {I. Crnkovic and M. Larsson},
+  title     = {Building Reliable Component-Based Software Systems},
+  publisher = {Artech House},
+  address   = {Norwood, MA, USA},
+  year      = {2002}
+}
+
+@book{gamma1994design,
+  author    = {E. Gamma and R. Helm and R. Johnson and J. Vlissides},
+  title     = {Design Patterns: Elements of Reusable Object-Oriented Software},
+  publisher = {Addison-Wesley},
+  address   = {Reading, MA, USA},
+  year      = {1994}
+}
+
+@book{meszaros2007xunit,
+  author    = {G. Meszaros},
+  title     = {{xUnit} Test Patterns: Refactoring Test Code},
+  publisher = {Addison-Wesley},
+  address   = {Upper Saddle River, NJ, USA},
+  year      = {2007}
+}
+
+% ---- Recent work (2020-2026) -----------------------------------------------------
+@techreport{schaefer2021future,
+  author      = {J. Schaefer and H. Christlbauer and A. Schreiber and G. Reith and M. Jonker and J. Potman and U. Dannebaum and T. Eissfeldt},
+  title       = {Future Automotive Embedded Systems Enabled by Efficient Model-Based Software Development},
+  institution = {SAE International},
+  address     = {Warrendale, PA, USA},
+  type        = {SAE Technical Paper},
+  number      = {2021-01-0129},
+  year        = {2021},
+  doi         = {10.4271/2021-01-0129}
+}
+
+@inproceedings{storrle2024industrial,
+  author    = {H. St{\"o}rrle},
+  title     = {Industrial adoption of {MDE} for embedded control software: A qualitative inquiry in the {German} automotive industry},
+  booktitle = {ACM/IEEE 27th International Conference on Model Driven Engineering Languages and Systems (MODELS Companion)},
+  address   = {Linz, Austria},
+  year      = {2024},
+  pages     = {710--719},
+  doi       = {10.1145/3652620.3687814}
+}
+
+@inproceedings{iyenghar2020early,
+  author    = {P. Iyenghar and L. Huning and E. Pulvermueller},
+  title     = {Early synthesis of timing models in {AUTOSAR}-based automotive embedded software systems},
+  booktitle = {8th International Conference on Model-Driven Engineering and Software Development (MODELSWARD)},
+  address   = {Valletta, Malta},
+  year      = {2020},
+  pages     = {26--38},
+  doi       = {10.5220/0009095000260038}
+}
+
+@inproceedings{gemlau2022system,
+  author    = {K.-B. Gemlau and H. v. Hasseln and R. Ernst},
+  title     = {Industry-track: System-level logical execution time for automotive software development},
+  booktitle = {International Conference on Embedded Software (EMSOFT)},
+  year      = {2022},
+  pages     = {21--23},
+  doi       = {10.1109/EMSOFT55006.2022.00017}
+}
+
+@inproceedings{bucaioni2020technical,
+  author    = {A. Bucaioni and P. Pelliccione},
+  title     = {Technical architectures for automotive systems},
+  booktitle = {IEEE International Conference on Software Architecture (ICSA)},
+  year      = {2020},
+  doi       = {10.1109/ICSA47634.2020.00013}
+}
+
+@article{bucaioni2024modelling,
+  author  = {A. Bucaioni and P. Pelliccione and S. Mubeen},
+  title   = {Modelling centralised automotive {E/E} software architectures},
+  journal = {Adv. Eng. Inform.},
+  volume  = {59},
+  pages   = {102289},
+  year    = {2024},
+  doi     = {10.1016/j.aei.2023.102289}
+}
+
+@inproceedings{zampetti2022problems,
+  author    = {F. Zampetti and V. Nardone and M. {Di Penta}},
+  title     = {Problems and solutions in applying continuous integration and delivery to 20 open-source cyber-physical systems},
+  booktitle = {19th International Conference on Mining Software Repositories (MSR)},
+  address   = {Pittsburgh, PA, USA},
+  year      = {2022},
+  pages     = {646--657},
+  doi       = {10.1145/3524842.3527948}
+}
+
+@article{zampetti2023continuous,
+  author  = {F. Zampetti and D. Tamburri and S. Panichella and A. Panichella and G. Canfora and M. {Di Penta}},
+  title   = {Continuous integration and delivery practices for cyber-physical systems: An interview-based study},
+  journal = {ACM Trans. Softw. Eng. Methodol.},
+  volume  = {32},
+  number  = {3},
+  pages   = {1--44},
+  year    = {2023},
+  doi     = {10.1145/3571854}
+}
+
+% ---- Real-time systems ----------------------------------------------------------
+@article{liu1973scheduling,
+  author  = {C. L. Liu and J. W. Layland},
+  title   = {Scheduling algorithms for multiprogramming in a hard-real-time environment},
+  journal = {J. ACM},
+  volume  = {20},
+  number  = {1},
+  pages   = {46--61},
+  year    = {1973},
+  doi     = {10.1145/321738.321743}
+}
+
+@article{sha1990priority,
+  author  = {L. Sha and R. Rajkumar and J. P. Lehoczky},
+  title   = {Priority inheritance protocols: An approach to real-time synchronization},
+  journal = {IEEE Trans. Comput.},
+  volume  = {39},
+  number  = {9},
+  pages   = {1175--1185},
+  year    = {1990},
+  doi     = {10.1109/12.57058}
+}
+
+@book{buttazzo2011hard,
+  author    = {G. C. Buttazzo},
+  title     = {Hard Real-Time Computing Systems: Predictable Scheduling Algorithms and Applications},
+  edition   = {3rd},
+  publisher = {Springer},
+  address   = {New York, NY, USA},
+  year      = {2011},
+  doi       = {10.1007/978-1-4614-0676-1}
+}
+
+@book{kopetz2011realtime,
+  author    = {H. Kopetz},
+  title     = {Real-Time Systems: Design Principles for Distributed Embedded Applications},
+  edition   = {2nd},
+  publisher = {Springer},
+  address   = {New York, NY, USA},
+  year      = {2011},
+  doi       = {10.1007/978-1-4419-8237-7}
+}
+
+@book{labrosse2002microc,
+  author    = {J. J. Labrosse},
+  title     = {{MicroC/OS-II}: The Real-Time Kernel},
+  edition   = {2nd},
+  publisher = {CMP Books},
+  address   = {San Francisco, CA, USA},
+  year      = {2002}
+}
+
+@www{freertos2025,
+  author  = {{FreeRTOS}},
+  title   = {{FreeRTOS} Documentation and {API} Reference},
+  url     = {https://www.freertos.org/},
+  urldate = {19 October 2025}
+}
+
+@www{segger2025systemview,
+  author  = {{SEGGER Microcontroller GmbH}},
+  title   = {{SystemView} User Guide ({UM08027})},
+  url     = {https://www.segger.com/},
+  urldate = {19 October 2025}
+}
+
+% ---- Electric vehicles / vehicle dynamics ---------------------------------------------
+@book{ehsani2018modern,
+  author    = {M. Ehsani and Y. Gao and S. Longo and K. M. Ebrahimi},
+  title     = {Modern Electric, Hybrid Electric, and Fuel Cell Vehicles},
+  edition   = {3rd},
+  publisher = {CRC Press},
+  address   = {Boca Raton, FL, USA},
+  year      = {2018},
+  doi       = {10.1201/9780429504884}
+}
+
+@article{haddoun2008modeling,
+  author  = {A. Haddoun and M. E. H. Benbouzid and D. Diallo and R. Abdessemed and J. Ghouili and K. Srairi},
+  title   = {Modeling, analysis, and neural network control of an {EV} electrical differential},
+  journal = {IEEE Trans. Ind. Electron.},
+  volume  = {55},
+  number  = {6},
+  pages   = {2286--2294},
+  year    = {2008},
+  doi     = {10.1109/TIE.2008.918392}
+}
+
+@book{rajamani2012vehicle,
+  author    = {R. Rajamani},
+  title     = {Vehicle Dynamics and Control},
+  edition   = {2nd},
+  publisher = {Springer},
+  address   = {New York, NY, USA},
+  year      = {2012},
+  doi       = {10.1007/978-1-4614-1433-9}
+}
+
+@book{gillespie1992fundamentals,
+  author    = {T. D. Gillespie},
+  title     = {Fundamentals of Vehicle Dynamics},
+  publisher = {SAE International},
+  address   = {Warrendale, PA, USA},
+  year      = {1992},
+  doi       = {10.4271/R-114}
+}
+
+% ---- Verification and CI --------------------------------------------------------------
+@article{mccabe1976complexity,
+  author  = {T. J. McCabe},
+  title   = {A complexity measure},
+  journal = {IEEE Trans. Softw. Eng.},
+  volume  = {SE-2},
+  number  = {4},
+  pages   = {308--320},
+  year    = {1976},
+  doi     = {10.1109/TSE.1976.233837}
+}
+
+@book{humble2010continuous,
+  author    = {J. Humble and D. Farley},
+  title     = {Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation},
+  publisher = {Addison-Wesley},
+  address   = {Boston, MA, USA},
+  year      = {2010}
+}
+
+@techreport{iso25010,
+  author      = {{ISO/IEC}},
+  title       = {Systems and Software Engineering---Systems and Software Quality Requirements and Evaluation ({SQuaRE})---System and Software Quality Models},
+  institution = {International Organization for Standardization},
+  address     = {Geneva, Switzerland},
+  type        = {Standard},
+  number      = {ISO/IEC 25010:2011},
+  year        = {2011}
+}
+
+@www{cunit2025,
+  author  = {{CUnit Project}},
+  title   = {{CUnit}: A Unit Testing Framework for {C}},
+  url     = {https://cunit.sourceforge.net/},
+  urldate = {19 October 2025}
+}
+
+@www{cppcheck2025,
+  author  = {{Cppcheck Project}},
+  title   = {Cppcheck: A Tool for Static {C/C++} Code Analysis},
+  url     = {https://cppcheck.sourceforge.io/},
+  urldate = {19 October 2025}
+}
+
+@www{lizard2025,
+  author  = {T. Yin},
+  title   = {Lizard: An Extensible Cyclomatic Complexity Analyzer},
+  url     = {https://github.com/terryyin/lizard},
+  urldate = {19 October 2025}
+}
+
+@www{gcovr2025,
+  author  = {{gcovr Project}},
+  title   = {gcovr: Generate Code Coverage Reports with {gcc/gcov}},
+  url     = {https://gcovr.com/},
+  urldate = {19 October 2025}
+}

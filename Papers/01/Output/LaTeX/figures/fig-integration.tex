@@ -1,0 +1,23 @@
+% !TEX root = ../main.tex
+% Model-generated code integration flow; replaces thesis Figs. 4.2-4.3 (source screenshots).
+\begin{tikzpicture}
+  \node[gen, text width=16mm, minimum height=10mm] (sim)  at (0,0)    {\textbf{Simulink}\\ control model};
+  \node[gen, text width=26mm, minimum height=10mm] (code) at (46mm,0) {\textbf{Generated C}\\ \texttt{initialize()}, \texttt{step()}\\ inputs \texttt{rtU}, outputs \texttt{rtY}};
+  \draw[arr] (sim) -- node[lbl, above]{Embedded Coder} node[lbl, below]{(ERT target)} (code);
+  \begin{scope}[on background layer]
+    \node[grp, fit=(sim)(code), inner ysep=3.2mm, label={[lbl, anchor=south west]north west:model domain: no RTOS or hardware dependencies}] {};
+  \end{scope}
+
+  \node[hand, text width=26mm, minimum height=11mm] (wrap) at (46mm,-19mm)
+    {\textbf{Wrapper}\\ lazy initialization, I/O mapping,\\ rate adaptation, output hold};
+  \node[gen, text width=15mm, minimum height=11mm] (run) at (13mm,-19mm) {\textbf{MBSW runner}\\ periodic task};
+  \node[infra, text width=9mm, minimum height=11mm] (os) at (-10mm,-19mm) {\textbf{RTOS}};
+  \node[part, text width=22mm] (sss) at (13mm,-31mm) {Shared Signal Store};
+
+  \draw[arr] (os) -- node[lbl, above]{$S_M$} (run);
+  \draw[arr] (run) -- node[lbl, above]{call} node[lbl, below]{each activation} (wrap);
+  \draw[arr] ($(wrap.north)+(-7mm,0)$) -- node[lbl, left]{\texttt{rtU}, \texttt{step()} every $N$} ($(code.south)+(-7mm,0)$);
+  \draw[rd]  ($(code.south)+(7mm,0)$) -- node[lbl, right]{\texttt{rtY}} ($(wrap.north)+(7mm,0)$);
+  \draw[arr] ($(run.south)+(-4mm,0)$) -- node[lbl, left]{processed} ($(sss.north)+(-4mm,0)$);
+  \draw[rd]  ($(sss.north)+(4mm,0)$) -- node[lbl, right]{snapshot} ($(run.south)+(4mm,0)$);
+\end{tikzpicture}

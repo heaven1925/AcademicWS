@@ -1,0 +1,38 @@
+% !TEX root = ../main.tex
+% Source: References/content/II_Related_Work.md; thesis Chapter 2, Sections 3.3-3.4.
+% 2020-2026 entries verified via Crossref (2026-10-05); see references.bib.
+\section{Related Work}\label{sec:related}
+
+\subsection{Model-Based Development in Embedded Software Architectures}\label{sec:related-mbd}
+MBD describes control behavior as executable models before the embedded implementation; tools such as Simulink with Embedded Coder generate C code from these models~\cite{mathworks2025ecoder}, and model-based testing carries the same models into verification~\cite{bringmann2008model}. Recent industrial work proposes MBD tool flows for heterogeneous automotive platforms and relates them to safety-oriented verification~\cite{schaefer2021future}, and a qualitative study examines how model-driven engineering is adopted for embedded control software in the German automotive industry~\cite{storrle2024industrial}. Work on the faithful implementation of models on execution platforms~\cite{caspi2003simulink,dinatale2010synthesis} concentrates on the model itself. The present paper addresses a complementary question: how model-generated code is bounded, scheduled, connected to manually developed components, and carried through a common verification lifecycle together with them.
+
+\subsection{Component-Based Development in Embedded Software Architectures}\label{sec:related-cbd}
+CBD decomposes a system into units with defined responsibilities and contractual interfaces~\cite{szyperski2002component,crnkovic2002building}. In automotive software, this principle underlies layered reference architectures that separate hardware abstraction, runtime services, and application functions~\cite{staron2017automotive,navet2008automotive,autosar2025classic}; recent studies classify technical automotive architectures~\cite{bucaioni2020technical} and model centralized electrical/electronic (E/E) software architectures~\cite{bucaioni2024modelling}. In C, components can be realized with object-oriented patterns, such as structures of function pointers as interfaces and singleton instances~\cite{gamma1994design}, which encapsulate internal state and enable test doubles for unit testing~\cite{meszaros2007xunit}. Such decomposition matters when model-generated and manually developed software are combined, because hardware-specific operations and control algorithms evolve for different reasons: a stable component boundary allows a control model to be regenerated without requiring it to implement analog-to-digital conversion (ADC), pulse-width modulation (PWM), controller area network (CAN), or RTOS services.
+
+\subsection{Integration of Model-Generated and Manually Developed Software}\label{sec:related-hybrid}
+Real-time integration builds on established scheduling and synchronization theory~\cite{liu1973scheduling,sha1990priority,buttazzo2011hard,kopetz2011realtime} and on small RTOS kernels for microcontrollers~\cite{freertos2025,labrosse2002microc}. In automotive practice, it is organized by AUTOSAR-based design, in which software components are connected through a runtime environment and their runnables are mapped to operating-system tasks~\cite{autosar2025classic}. Timing is increasingly treated at the system level: timing models are synthesized early from AUTOSAR-based designs~\cite{iyenghar2020early}, and logical execution time is applied at system level to fix when data are exchanged between software functions~\cite{gemlau2022system}. Such system-level timing has to be specified, preserved, and verified throughout the lifecycle~\cite{forsberg1991relationship,iso26262,aspice31}. Continuous integration and continuous delivery (CI/CD) makes this operational, because every change is rebuilt, tested, and analyzed, yet recent empirical studies report domain-specific problems when CI/CD is applied to cyber-physical systems~\cite{zampetti2022problems,zampetti2023continuous}. An explicit integration boundary between model-generated and manually developed software eases CI/CD, since each side can be built, tested, and gated independently.
+
+\subsection{Research Gap}\label{sec:related-gap}
+Many embedded projects combine model-generated and manually developed software in practice. Table~\ref{tab:gap} summarizes the primary focus of representative work along four dimensions: MBD, CBD and architecture, RTOS integration, and lifecycle and verification. Each of the represented lines of work concentrates on one or two of these dimensions, and the individual techniques used in this paper are established. The contribution is therefore positioned not on any single dimension, but on an approach that integrates all four within one development process, demonstrated on one case study.
+
+\begin{table}[t]
+  \caption{Primary Focus of Representative Related Work}
+  \label{tab:gap}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l c c c c@{}}
+    \toprule
+    Line of work & MBD & CBD/arch. & RTOS & LC/V \\
+    \midrule
+    Model implementation~\cite{caspi2003simulink,dinatale2010synthesis}        & $\bullet$ & $\circ$   & $\bullet$ & $\circ$ \\
+    Industrial MBD~\cite{schaefer2021future,storrle2024industrial}             & $\bullet$ & $\circ$   & $\circ$   & $\halfbullet$ \\
+    Automotive architectures~\cite{autosar2025classic,bucaioni2020technical,bucaioni2024modelling} & $\halfbullet$ & $\bullet$ & $\halfbullet$ & $\circ$ \\
+    Architecture-level timing~\cite{iyenghar2020early,gemlau2022system}        & $\halfbullet$ & $\halfbullet$ & $\bullet$ & $\circ$ \\
+    CI for CPS~\cite{zampetti2022problems,zampetti2023continuous}              & $\circ$   & $\circ$   & $\circ$   & $\bullet$ \\
+    \midrule
+    This paper (one case study)                                                & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+    \bottomrule
+    \multicolumn{5}{@{}p{0.97\columnwidth}@{}}{\scriptsize $\bullet$ primary focus, $\halfbullet$ partly addressed, $\circ$ not the primary focus (coarse classification by the authors). LC/V: lifecycle and verification integration.}
+  \end{tabular}
+\end{table}

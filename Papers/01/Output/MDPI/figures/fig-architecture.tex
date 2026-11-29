@@ -1,0 +1,29 @@
+% !TEX root = ../main.tex
+% Layered architecture of the proposed approach; redrawn from thesis Fig. 3.12 without case-study names.
+\begin{tikzpicture}
+  \def\colw{23mm}
+  \node[hand, text width=\colw, minimum height=12mm] (bsw)  at (0,0)    {\textbf{Basic Software}\\(BSW)\\hardware-facing I/O};
+  \node[gen,  text width=\colw, minimum height=12mm] (mbsw) at (26mm,0) {\textbf{Model-Based SW}\\(MBSW)\\generated code + wrapper};
+  \node[hand, text width=\colw, minimum height=12mm] (asw)  at (52mm,0) {\textbf{Application SW}\\(ASW)\\rules, validation, commands};
+
+  \node[part, text width=\colw] (raw)  at (0,-13mm)    {raw};
+  \node[part, text width=\colw] (proc) at (26mm,-13mm) {processed};
+  \node[part, text width=\colw] (cmd)  at (52mm,-13mm) {command};
+  \node[anchor=north, font=\scriptsize, inner sep=1pt] (ssslbl) at ($(proc.south)+(0,-0.6mm)$)
+    {\textbf{Shared Signal Store}: one writer per partition, snapshot reads};
+  \begin{scope}[on background layer]
+    \node[storebg, fit=(raw)(cmd)(ssslbl), inner sep=1.2mm] (sss) {};
+  \end{scope}
+
+  \node[infra, minimum width=78mm, anchor=north] (rtos) at ($(sss.south)+(0,-2.5mm)$)
+    {\textbf{RTOS}: periodic release (timer service, semaphores), mutexes, static allocation};
+  \node[infra, fill=black!18, minimum width=78mm, anchor=north] (hw) at ($(rtos.south)+(0,-2.5mm)$)
+    {\textbf{Hardware}: microcontroller, peripherals (ADC, PWM, CAN), sensors, actuators};
+
+  \foreach \src/\dst in {bsw/raw, mbsw/proc, asw/cmd} {
+    \draw[arr] ($(\src.south)+(-5mm,0)$) -- node[lbl, left]{write} ($(\dst.north)+(-5mm,0)$);
+    \draw[rd]  ($(\dst.north)+(5mm,0)$) -- node[lbl, right]{read} ($(\src.south)+(5mm,0)$);
+  }
+  \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, semithick]
+    (bsw.west) -- ++(-2.5mm,0) |- node[lbl, pos=0.25, rotate=90, above]{HAL} (hw.west);
+\end{tikzpicture}

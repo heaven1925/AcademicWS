@@ -1,0 +1,84 @@
+% !TEX root = ../main.tex
+% Source: References/content/VI_Experimental_Setup_and_Evaluation.md; thesis Sections 4.1, 4.5-4.6,
+% Figs. 3.13, 4.1, 4.6, 4.7, 4.17, 4.23(list numbering), Table 4.1, Appendices B-C
+\section{Experimental Setup and Evaluation}\label{sec:eval}
+
+The evaluation examines whether the architecture executes in the intended periodic organization, whether the electronic differential behaves as expected in representative scenarios, and whether the implementation is supported by systematic verification evidence.
+
+\subsection{Experimental Setup}\label{sec:eval-setup}
+A steering and pedal assembly provides representative driver inputs (Figure~\ref{fig:setup}): 3D-printed parts on an aluminum profile, a 15/54 gear stage that amplifies the steering potentiometer over $\pm 450^{\circ}$, and 10~k$\Omega$ pedal potentiometers with return springs. The analog signals are acquired by the BSW of the STM32F407VG target, which executes the complete reference implementation. Task execution is recorded with SEGGER SystemView, and internal signals, such as the command, speed, and wheel-speed references, are monitored on-line during the scenarios.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{experimental-setup}
+  \caption{Steering and pedal assembly used to generate driver inputs for the electronic differential case study. Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:setup}
+\end{figure}
+
+\subsection{Real-Time Execution Evaluation}\label{sec:eval-rt}
+Figure~\ref{fig:systemview} shows a SystemView recording of the reference implementation. The task timeline exhibits a recurring pattern: activity of the timer-service task is followed by execution of the MBSW, BSW, and ASW tasks in compact bursts, and the processor returns to the idle task between bursts; the CPU-load view reflects the same grouping. This observed behavior is consistent with the intended semaphore-based periodic release, in which tasks remain blocked until their semaphore is given.
+
+Table~\ref{tab:rtevidence} states which timing metrics the available material supports. It contains the rendered trace of Figure~\ref{fig:systemview} but not the raw recording, and the interval annotations of the trace have no documented reference events; execution times, jitter, CPU utilization, and deadline-miss counts are therefore not reported or estimated, and no worst-case execution time (WCET) is claimed. The evidence documents the observed execution organization over the recorded interval of less than 50~ms; it is not a schedulability proof.
+
+\begin{table}[t]
+  \caption{Real-Time Evidence Available for the Evaluated Implementation}
+  \label{tab:rtevidence}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Status in This Paper} & \textbf{Basis} \\
+    \midrule
+    Periods, priorities          & Configured                         & Table~\ref{tab:tasks} \\
+    Release pattern, task order  & Observed qualitatively             & Figure~\ref{fig:systemview}a \\
+    CPU utilization              & Observed qualitatively; not quantified & Figure~\ref{fig:systemview}b \\
+    Execution time (mean, max.)  & Not reported                       & Raw recording not available \\
+    Release jitter               & Not reported                       & Raw recording not available \\
+    Deadline misses              & Not recorded                       & Overrun counters implemented \\
+    WCET                         & Not measured                       & --- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+  \begin{figbleed}
+  \includegraphics[width=0.85\fulllength]{systemview-trace}
+  \end{figbleed}
+  \caption{Runtime behavior of the reference implementation recorded with SEGGER SystemView: (a) task execution timeline and (b) CPU load on the single processor core. Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:systemview}
+\end{figure}
+
+\subsection{Functional Scenario Evaluation}\label{sec:eval-func}
+The electronic differential was exercised in eighteen predefined driving scenarios in three groups: eight nominal scenarios (e.g., speed steps, steering sweeps, and combined ramps), five deceleration and braking scenarios, and five composite maneuvers (e.g., lane change, urban stop-and-go, and double-lane avoidance). Figure~\ref{fig:scenarios} shows four representative cases; in each case, the upper panel shows the vehicle-speed reference and steering angle, and the lower panels show the two wheel-speed references and, where applicable, the brake command.
+
+\emph{Multi-frequency steering sweep} (Figure~\ref{fig:sc-sweep}). At approximately constant speed, sinusoidal steering segments of increasing frequency, separated by neutral pauses, produce anti-phase wheel-speed references about the common speed; the outer-side channel always receives the higher value, and no residual offset remains in the pauses.
+
+\emph{Simultaneous throttle and steering ramp} (Figure~\ref{fig:sc-ramp}). With concurrent triangular speed and steering profiles, the wheel-speed difference is largest near the speed maximum and vanishes near standstill, consistent with the proportionality to $v$ in~\eqref{eq:diff}; no coupling of the steering input into the speed channel is visible.
+
+\emph{Emergency braking} (Figure~\ref{fig:sc-brake}). A maximum brake step, applied three times from cruising speed, decreases the speed monotonically to standstill without overshoot, while the application-level guard keeps the steering command within approximately $\pm 5^{\circ}$. The scenario thus exercises the interaction between ASW rules and MBSW execution rather than the Ackermann model alone.
+
+\emph{Double-lane avoidance} (Figure~\ref{fig:sc-lane}). Steering switches direction with an amplitude of approximately $20$--$25^{\circ}$, combined with short brake pulses; the wheel-speed references diverge with a sign reversal at the second lane change, follow the speed reduction, and converge once the maneuver ends.
+
+Across the four cases, the sign and relative magnitude of the wheel-speed difference follow the kinematic relations~\eqref{eq:wheelspeed}--\eqref{eq:diff}, and no discontinuities, sustained oscillations, or residual offsets appear at transitions between scenario segments.
+
+\begin{figure}[t]
+  \begin{figbleed}
+  \subfloat[Multi-frequency steering sweep\label{fig:sc-sweep}]{\includegraphics[width=0.47\fulllength]{scenario-steering-sweep}}\hfill
+  \subfloat[Simultaneous throttle and steering ramp\label{fig:sc-ramp}]{\includegraphics[width=0.47\fulllength]{scenario-throttle-steering-ramp}}\\[1mm]
+  \subfloat[Emergency braking\label{fig:sc-brake}]{\includegraphics[width=0.47\fulllength]{scenario-emergency-braking}}\hfill
+  \subfloat[Double-lane avoidance\label{fig:sc-lane}]{\includegraphics[width=0.47\fulllength]{scenario-double-lane}}
+  \end{figbleed}
+  \caption{Representative functional scenarios (speeds in km/h, steering angle in degrees, brake command normalized to $[0,1]$, time in seconds). Within each subfigure, the panels show the vehicle-speed reference and steering angle, the two wheel-speed references, and (where applicable) the brake command. Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:scenarios}
+\end{figure}
+
+\subsection{Verification Evidence}\label{sec:eval-verif}
+Verification instantiates stages 6--9 of the lifecycle in Figure~\ref{fig:lifecycle} and closes the trace links of stages 1 and 2. High-level requirements are decomposed into component-level requirements, which inform implementation and corresponding unit-test requirements. A traceability structure links requirements, implementation artifacts, tests, and analysis reports. The \texttt{BrakeProcessor} provides a representative example of this workflow: Figure~\ref{fig:verifexample} illustrates a requirement together with a related implementation excerpt, an illustrative unit test, and the CI pipeline~\cite{humble2010continuous}. Unit testing with CUnit~\cite{cunit2025}, static analysis with Cppcheck~\cite{cppcheck2025}, complexity analysis with Lizard~\cite{lizard2025}, and coverage analysis with gcovr~\cite{gcovr2025} provide complementary verification evidence; a gate violation fails the job, except for the mean cyclomatic complexity~\cite{mccabe1976complexity} and branch coverage, which trigger a refactoring plan or additional tests. Hardware-dependent interfaces are replaced by stubs where appropriate so that component tests can run under controlled conditions. The recorded CI run for this representative component completed successfully under the configured quality-gate policy. This evidence applies to the representative component only and is not a verification of all model-generated code. Testing the component in both Windows and containerized Linux environments provides limited evidence of build reproducibility, but does not establish full platform portability under ISO/IEC~25010~\cite{iso25010}.
+
+\begin{figure}[t]
+  \begin{figbleed}
+  \input{figures/fig-verification-example}
+  \end{figbleed}
+  \caption{Representative requirements-to-verification workflow: (a)~component requirement, (b)~corresponding implementation excerpt, (c)~illustrative unit test, and (d)~continuous-integration stages and quality gates.}
+  \label{fig:verifexample}
+\end{figure}

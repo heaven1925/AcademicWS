@@ -1,0 +1,81 @@
+% !TEX root = ../main.tex
+% Source: References/content/IV_Reference_Implementation.md; thesis Sections 3.3.4, 3.4, 4.2-4.4,
+% Appendices A-E, Figs. 4.2-4.4
+\section{Reference Implementation}\label{sec:impl}
+
+\subsection{Implementation Environment}\label{sec:impl-env}
+The approach was instantiated on an STM32F407VG microcontroller (Arm Cortex-M4F with a floating-point unit) running FreeRTOS~\cite{freertos2025}. Hardware-facing software uses the STM32 HAL, and FreeRTOS provides tasks, software timers, binary semaphores, and mutexes. The manually developed software is written in C as encapsulated components with explicit interfaces and built with Makefiles. The control model was developed in MATLAB/Simulink and converted to C with Embedded Coder~\cite{mathworks2025ecoder}. Runtime behavior is recorded with SEGGER SystemView~\cite{segger2025systemview}. All RTOS objects, including the kernel idle and timer-service tasks, are created from statically allocated buffers before the scheduler starts, which removes heap fragmentation from the runtime.
+
+\subsection{Component-Based Software Implementation}\label{sec:impl-components}
+C offers no language-level notion of components or interfaces; without a convention, manually developed embedded code tends to share global state and to couple modules directly, which hinders independent testing, replacement, and traceability to requirements. The manually developed software therefore follows an object-oriented C (OOC) component structure with a \emph{definition} header (types, status codes, and interface pointers), a \emph{public} header (constructor, instance access, and runnables), and a \emph{private} implementation. Interfaces are structures of function pointers bound in the constructor, so that hardware drivers can be replaced by stubs or mocks in unit tests~\cite{meszaros2007xunit}; components that exist once per system are singletons~\cite{gamma1994design}. Each component provides an initialization runnable and a refresh runnable, which is either time-triggered by the RTOS or invoked by another component.
+
+Start-up and operating modes are governed by a state machine. A dedicated orchestration component executes this state machine: it constructs every component exactly once, drives the start-up phases (\emph{preInit}, \emph{init}, \emph{routine}, \emph{process}, \emph{suspend}) in a fixed order, and reverts to a fail-safe mode on invalid states or initialization errors. A separate operating-system orchestrator creates and supervises the RTOS objects, so that no application component manipulates the operating system directly.
+
+Peripheral access is encapsulated in BSW components. An ADC adapter, for example, reads the analog inputs and provides them as raw signals together with a validity flag. ASW components receive these raw signals, condition them, and implement control and application logic on top of them without accessing hardware.
+
+\subsection{Model-Based Software Integration}\label{sec:impl-model}
+Embedded Coder produces the model-generated code from the Simulink model with the embedded real-time (ERT) target and regenerates it whenever the model changes. The code follows the usual ERT pattern: an \texttt{initialize()} function, a \texttt{step()} function, and two global structures, \texttt{rtU} for root inputs and \texttt{rtY} for root outputs. The step function has no side effects beyond these structures and contains no timing or blocking calls. Fig.~\ref{fig:integration} summarizes how this code is connected to the runtime, and Listing~\ref{lst:wrapper} shows the wrapper.
+
+On its first invocation, the wrapper initializes the model. On each MBSW activation, it increments a counter; when the counter reaches the ratio $N$ in~\eqref{eq:modelrate}, it copies the inputs into \texttt{rtU}, executes \texttt{step()}, and returns the outputs from \texttt{rtY}; otherwise, it returns the last valid outputs. The RTOS is therefore the only time source, and replacing or regenerating the model affects only the wrapper, provided that the root interface and sample time remain compatible.
+% TODO(data): Confirm N and T_M of the evaluated build. Thesis text: MBSW = 5 ms; wrapper source
+% comment (thesis Fig. 4.3): "called by MBSW every 10 ms; model step executed every 20 ms".
+
+\begin{figure}[t]
+  \centering
+  \input{figures/fig-integration}
+  \caption{Integration of model-generated control code. The generated code is confined to the model domain; the wrapper maps inputs and outputs and adapts the MBSW period to the model sample time ($T_s = N\,T_M$), and the MBSW task exchanges data only through the SSS.}
+  \label{fig:integration}
+\end{figure}
+
+\lstset{style=ccode}
+\begin{lstlisting}[float=t, caption={Wrapper of the model-generated code (simplified).}, label={lst:wrapper}]
+static uint8_t  s_inited = 0;
+static uint16_t s_cnt    = 0;
+
+void Ack_Step(float gas_kmh, float steer_deg,
+              float *inner_kmh, float *outer_kmh)
+{
+  if (!s_inited) {                    /* lazy init */
+    DifferentialAlgorithmController_initialize();
+    s_inited = 1;
+  }
+  /* step on every N-th call, else hold outputs */
+  if ((++s_cnt % (uint16_t)ACK_CALL_EVERY_N) != 0u) {
+    if (inner_kmh) *inner_kmh = rtY.InnerMotorSpeed;
+    if (outer_kmh) *outer_kmh = rtY.OuterMotorSpeed;
+    return;
+  }
+  rtU.Gas           = gas_kmh;
+  rtU.SteeringAngle = steer_deg;
+  DifferentialAlgorithmController_step();
+  if (inner_kmh) *inner_kmh = rtY.InnerMotorSpeed;
+  if (outer_kmh) *outer_kmh = rtY.OuterMotorSpeed;
+}
+\end{lstlisting}
+
+\subsection{RTOS-Based Scheduling and Synchronization}\label{sec:impl-rtos}
+For systems of this kind, we recommend releasing all periodic tasks from a single time base: one software timer, serviced by the kernel timer service, advances the common counter of~\eqref{eq:period} and gives the binary semaphores of the BSW, MBSW, and ASW tasks according to their division ratios, while periods and priorities follow the latency sensitivity of the layers. Table~\ref{tab:tasks} gives an example configuration, as used in the reference implementation. A state-manager (SM) task, which executes the orchestration state machine together with the operating-system orchestrator (OSM), runs in a separate fixed-phase cycle, independently of the semaphore-released tasks.
+
+\begin{table}[t]
+  \caption{Example Task Configuration}
+  \label{tab:tasks}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l c c l >{\raggedright\arraybackslash}p{2.35cm}@{}}
+    \toprule
+    Task & Period & Prio. & Release & Responsibility \\
+    \midrule
+    BSW    & 1~ms  & high   & semaphore      & hardware I/O \\
+    MBSW   & 5~ms  & medium & semaphore      & model step via wrapper \\
+    ASW    & 10~ms & low    & semaphore      & application logic \\
+    SM/OSM & 10~ms & ---    & periodic delay & state machine, OS orchestration \\
+    \bottomrule
+    \multicolumn{5}{@{}p{0.97\columnwidth}@{}}{\scriptsize Layer examples: BSW, ADC adapter reading the analog inputs; MBSW, wrapper and model-generated controller; ASW, input conditioning and speed control.}
+  \end{tabular}
+\end{table}
+% TODO(data): Add the RTOS priority of the SM task.
+
+The wrapper is central to this synchronization. Because the model step is invoked from one task with a known period, and rate adaptation~\eqref{eq:modelrate} is performed in the wrapper, the sample time of the model can be matched to the task schedule without changing either of them. From a software-process perspective, model-generated code is never edited manually: it is regenerated whenever the model changes, and all adaptation to the runtime resides in the manually maintained wrapper, so that regeneration invalidates neither the integration nor its tests.
+
+Writes and snapshot reads of the SSS are protected by a statically allocated mutex with priority inheritance, which bounds priority inversion~\cite{sha1990priority}; updates are never performed from interrupt service routines.

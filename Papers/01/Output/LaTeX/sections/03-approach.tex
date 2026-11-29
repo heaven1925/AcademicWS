@@ -1,0 +1,72 @@
+% !TEX root = ../main.tex
+% Source: References/content/III_Proposed_Hybrid_Embedded_Software_Architecture.md;
+% thesis Sections 3.3, 3.4, 3.4.1-3.4.3, 4.6, Figs. 3.6, 3.12-3.13
+\section{Proposed Software Development Approach}\label{sec:arch}
+
+This section first defines the lifecycle and the design principles of the approach. It then presents the layered software architecture, the mechanism through which its components exchange data, and the real-time execution model, and it closes by showing how these elements are applied along the software lifecycle.
+
+\subsection{Lifecycle and Design Principles}\label{sec:arch-lifecycle}
+Fig.~\ref{fig:lifecycle} shows the lifecycle. It does not introduce a new process model; it follows the V-Model~\cite{forsberg1991relationship} and established automotive process expectations~\cite{aspice31,iso26262}, and requires that every stage explicitly covers both software origins: (1)~system-level requirements are stated for model, operating-system, hardware-interface, and application behavior; (2)~they are decomposed into component requirements for each manually developed component and for the model interface; (3)~detailed design defines component interfaces, runnables, and their mapping to tasks; (4)~implementation produces the control model and the C components; (5)~integration connects the model-generated code to the manually developed components through a wrapper and a shared data interface; (6)~unit tests verify the manually developed components against unit-test requirements; (7)~static and complexity analysis and (8)~coverage measurement provide structural evidence; and (9)~a CI pipeline enforces quality gates on every change. Bidirectional trace links connect requirements with tests and reports.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/fig-lifecycle}
+  \caption{Lifecycle of the proposed software development approach (V-Model-oriented). Every stage covers both model-generated and manually developed component-based software; trace links connect requirements with test and analysis evidence.}
+  \label{fig:lifecycle}
+\end{figure}
+
+Stages (3) and (5) are governed by six design principles. \emph{P1, separation of software origins:} model-generated algorithms contain neither hardware access nor operating-system logic. \emph{P2, layered functional ownership:} the software is divided into Basic Software (BSW), which owns hardware-facing services; Model-Based Software (MBSW), which owns the model-generated code and its execution; and Application Software (ASW), which owns application-level processing. \emph{P3, explicit interfaces:} layers interact only through defined data interfaces. \emph{P4, periodic, priority-ordered execution:} tasks are released periodically under RTOS control, with priorities following latency sensitivity. \emph{P5, controlled shared data:} shared data are partitioned by writer, and critical sections are kept short. \emph{P6, decoupled ownership and execution context:} a component belongs to the layer that defines its responsibility, whereas each of its runnables is mapped to the task whose time base it requires.
+
+\subsection{Layered Software Architecture}\label{sec:arch-layers}
+Fig.~\ref{fig:architecture} shows the architecture. BSW owns hardware abstraction and low-level input/output; MBSW owns the model-generated control code and the wrapper through which it is executed; ASW owns application rules, input validation, safety-oriented constraints, and command generation. The layers do not call each other. They communicate exclusively through a Shared Signal Store (SSS), a single data interface that decouples producers from consumers and makes every data dependency between layers explicit. Following automotive usage, each exchanged data item is called a \emph{signal}: a named, typed value with one defined producer, such as an acquired sensor value, a model output, or a command. The RTOS provides task release, synchronization, and runtime services, and only BSW accesses the hardware through the hardware abstraction layer (HAL). Model-generated code is thus embedded as one controlled element of the system rather than managing hardware or RTOS services directly. Functional ownership states which layer is responsible for a function; following P6, it does not prescribe the task in which each runnable executes.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/fig-architecture}
+  \caption{Layered architecture of the proposed approach. Blue: manually developed component-based software; green: model-generated software with its wrapper. Each task writes only its own partition of the shared signal store (solid) and reads consistent snapshots (dashed).}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{Component Interaction and Data Exchange}\label{sec:arch-data}
+The SSS takes over, in strongly reduced form, the role that the Runtime Environment (RTE) plays in AUTOSAR~\cite{autosar2025classic}: components never call each other directly but exchange signals through one interface, and this interface maps every exchange onto RTOS synchronization primitives. Formally, the store is a triple of partitions
+\begin{equation}
+  S = (s_{\mathrm{raw}}, s_{\mathrm{proc}}, s_{\mathrm{cmd}}), \qquad
+  s_p = (x_p, \kappa_p, \nu_p),
+  \label{eq:store}
+\end{equation}
+where $x_p$ is the signal vector of partition $p$, $\kappa_p$ the RTOS tick of its last update, and $\nu_p \in \{0,1\}$ a validity flag. Raw signals originate from the hardware, processed signals from the model, and command signals from application logic. Each partition has exactly one writing task, namely the BSW, MBSW, and ASW tasks $\tau_B$, $\tau_M$, and $\tau_A$:
+\begin{equation}
+  \begin{aligned}
+    \mathrm{writer}(s_{\mathrm{raw}}) &= \tau_B, &\quad
+    \mathrm{writer}(s_{\mathrm{proc}}) &= \tau_M,\\
+    \mathrm{writer}(s_{\mathrm{cmd}}) &= \tau_A.
+  \end{aligned}
+  \label{eq:owner}
+\end{equation}
+Both access operations are executed under one mutex $M$:
+\begin{equation}
+  \begin{aligned}
+    \mathrm{write}_p(x)&:\; s_p \leftarrow (x, \kappa, 1), \ \text{only by } \mathrm{writer}(s_p),\\
+    \mathrm{read}()&:\; \hat{S} \leftarrow S.
+  \end{aligned}
+  \label{eq:ops}
+\end{equation}
+Because $M$ serializes writes and reads, every snapshot $\hat{S}$ equals a state of $S$ between two complete writes, so that no consumer observes a partially updated partition. Critical sections are limited to copying, and RTOS queues can complement the store where ordered event transfer is required. Because partitions are assigned to writing tasks rather than to components, the single-writer rule of~\eqref{eq:owner} holds per task and is unaffected by P6. Each signal therefore has one producer, each consumer a consistent view, and a component depends only on the store's interface contract, which keeps the model-generated code replaceable at the interface level.
+
+\subsection{Real-Time Execution Model}\label{sec:arch-exec}
+A timer service with base period $T_0$ advances a common counter $c$. Task $\tau_d$, $d \in \{B, M, A\}$, blocks on a binary semaphore $S_d$, which the timer service releases whenever $c \bmod k_d = 0$, giving phase-aligned task periods
+\begin{equation}
+  T_d = k_d\,T_0, \qquad k_d \in \mathbb{N}^{+}.
+  \label{eq:period}
+\end{equation}
+A released task executes its runnables, writes its own SSS partition, and blocks again. Hardware interaction uses the shortest period and highest priority, model execution intermediate values, and application processing the longest period and lowest priority. With $T_B < T_M < T_A$, this assignment coincides with rate-monotonic ordering~\cite{liu1973scheduling}; the schedulability of a concrete configuration must nevertheless be established from measured execution times.
+
+Runnables are mapped to tasks by time base rather than by layer (P6). A runnable that must stay aligned with the model step can therefore execute in $\tau_M$ even if its component is owned by ASW. The model sample time $T_s$ need not equal $T_M$: the wrapper executes the generated step function on every $N$-th activation and otherwise returns the last valid outputs, so that
+\begin{equation}
+  T_s = N\,T_M, \qquad N \in \mathbb{N}^{+},
+  \label{eq:modelrate}
+\end{equation}
+and rate adaptation is handled at the integration boundary rather than inside the model.
+
+\subsection{Application Along the Software Lifecycle}\label{sec:arch-application}
+The elements above are not added at the end of development; each one is introduced at a defined lifecycle stage and verified at its counterpart. Layer ownership and signal definitions are fixed together with the component requirements (stage 2) and become the interface contract of the detailed design (stage 3). The mapping of runnables to tasks and the periods of~\eqref{eq:period} are design decisions of stage 3 and the basis of any later timing analysis. The wrapper is the single integration artifact of stage 5, so that a regenerated model re-enters the lifecycle without manual changes to model-generated code. Because every manually developed component can be built and tested against stubs, stages 6--9 run automatically on every change. Traceability therefore does not stop at the model or at the manually developed code; it spans both software origins and the architecture that connects them, which is what makes the approach lifecycle-oriented rather than merely architectural.
