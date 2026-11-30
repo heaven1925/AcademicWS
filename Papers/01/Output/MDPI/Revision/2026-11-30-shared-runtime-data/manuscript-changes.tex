@@ -1,0 +1,746 @@
+% MDPI submission file, generated from the modular sources by tools/mdpi-submission.ps1.
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL C:/Users/dell/AppData/Local/Temp/claude/bb774f2c4b696c2c/64cb2726-d823-4820-a9fb-e8203f576d29/scratchpad/old.tex   Mon Nov 30 16:04:10 2026
+%DIF ADD Papers/01/Output/MDPI/Submission/upload/manuscript.tex                                                             Mon Nov 30 16:03:07 2026
+% Compile with pdfLaTeX: pdflatex -> bibtex -> pdflatex x2 (manuscript.bbl is included).
+% Paper 01 -- MDPI article. Template: templates/mdpi. Content is the same as LaTeX/main.tex (IEEE).
+\documentclass[applsci,article,submit,moreauthors]{Definitions/mdpi}
+
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+%=================================================================
+% Paper-specific packages and definitions (carried over from LaTeX/preamble.tex)
+\usepackage{listings}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+
+\graphicspath{{figures/}}
+\newenvironment{figbleed}{\noindent\hspace*{-\extralength}\begin{minipage}{\fulllength}\centering}{\end{minipage}}
+
+\newcommand{\halfbullet}{\tikz[baseline=-0.55ex]{\draw (0,0) circle (0.45ex); \fill (0,0) -- (90:0.45ex) arc (90:270:0.45ex) -- cycle;}}
+
+\lstdefinestyle{ccode}{
+  language=C,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!60},
+  numbers=left, numberstyle=\tiny, numbersep=4pt, xleftmargin=1.4em,
+  frame=tb, framesep=2pt, columns=fullflexible, keepspaces=true,
+  breaklines=true, captionpos=b, aboveskip=4pt, belowskip=0pt,
+  abovecaptionskip=4pt, belowcaptionskip=0pt
+}
+\lstdefinestyle{cexcerpt}{
+  language=C,
+  basicstyle=\ttfamily\fontsize{6}{7}\selectfont,
+  keywordstyle=\bfseries, commentstyle=\itshape\color{black!60},
+  frame=single, framesep=2pt, rulecolor=\color{black!40}, numbers=none,
+  columns=fullflexible, keepspaces=true, xleftmargin=0pt, aboveskip=0pt, belowskip=0pt
+}
+
+% Shared TikZ styles: handwritten (blue), model-generated (green), infrastructure (gray).
+\tikzset{
+  blk/.style={draw, rounded corners=1.5pt, align=center, inner sep=2pt, font=\scriptsize},
+  hand/.style={blk, fill=blue!10},
+  gen/.style={blk, fill=green!15},
+  infra/.style={blk, fill=black!8},
+  part/.style={blk, fill=yellow!30, minimum height=5mm},
+  storebg/.style={draw, rounded corners=2pt, fill=yellow!8},
+  grp/.style={draw, densely dashed, rounded corners=2pt, inner sep=2mm},
+  lbl/.style={font=\tiny, inner sep=1pt},
+  arr/.style={-{Stealth[length=3pt]}, semithick},
+  rd/.style={arr, densely dashed},
+}
+
+%=================================================================
+% Front matter (from LaTeX/metadata.tex)
+\Title{A Lifecycle-Oriented Model-Based and Component-Based Software Development Approach for Real-Time Embedded Systems}
+
+\newcommand{\orcidauthorA}{0000-0001-5680-1227}
+\newcommand{\orcidauthorB}{0000-0001-7247-4545}
+
+\Author{Atakan Ertekin *\orcidA{} and Mustafa Engin \orcidB{}}
+
+\AuthorNames{Atakan Ertekin and Mustafa Engin}
+
+% Single affiliation: \address[1] prints it without a number; the co-author's e-mail follows the affiliation.
+\address[1]{%
+Mechatronics Engineering, Faculty of Science, Ege University, 35040 Izmir, T\"{u}rkiye; mustafa.engin@ege.edu.tr}
+
+\corres{Correspondence: atakanertekinn@gmail.com}
+
+%DIF 81c81
+%DIF < \abstract{Real-time embedded control software increasingly combines control logic generated through model-based development with manually developed software that follows component-based development. This paper proposes a lifecycle-oriented software development approach that integrates both within one real-time architecture and one traceable chain from requirements to continuous-integration quality gates. The architecture separates hardware-related, model-based, and application software, connects them through a shared data interface, and confines the model-generated code behind a wrapper. The approach is demonstrated on an Ackermann-steering-based electronic differential running on an embedded real-time operating system, where runtime traces, driving scenarios, and requirements-based verification evidence support its feasibility.}
+%DIF -------
+\abstract{Real-time embedded control software increasingly combines control logic generated through model-based development with manually developed software that follows component-based development. This paper proposes a lifecycle-oriented software development approach that integrates both within one real-time architecture and one traceable chain from requirements to continuous-integration quality gates. The architecture separates hardware-related, model-based, and application software, connects them through a \DIFdel{shared data} \DIFadd{shared runtime data} interface, and confines the model-generated code behind a wrapper. The approach is demonstrated on an Ackermann-steering-based electronic differential running on an embedded real-time operating system, where runtime traces, driving scenarios, and requirements-based verification evidence support its feasibility.} %DIF > 
+%DIF -------
+
+\keyword{Embedded software architecture; mechatronics; model-based development; real-time operating systems; software development life cycle}
+
+%=================================================================
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF PREAMBLE: deleted text red and struck through, added text blue
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{{\protect\color{blue}#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{{\protect\color{red}\sout{#1}}} %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF END PREAMBLE %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}[1][]{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}[1][]{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+\lstset{extendedchars=\true,inputencoding=utf8}
+
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+
+% ---- begin sections/01-introduction.tex
+\section{Introduction}\label{sec:intro}
+
+Software-intensive embedded control systems, particularly in the automotive domain, have grown considerably in size and functional scope, and their integration has become a central engineering concern~\cite{broy2006challenges,pretschner2007roadmap}. Such systems routinely combine software from two development paradigms. In Model-Based Development (MBD), control algorithms are designed and validated as executable models and transformed into C code~\cite{mathworks2025ecoder,schaefer2021future}; hardware abstraction, operating-system integration, diagnostics, and application rules are typically implemented as manually developed software following Component-Based Development (CBD). Industrial platforms such as AUTOSAR~\cite{autosar2025classic} support this combination at scale, but their tooling and configuration effort is not always justified for smaller microcontroller-based applications. Combining the two paradigms requires more than code generation: the model-generated software must be embedded in an architecture with explicit execution semantics, interfaces, and synchronization, and both kinds of software must pass through a common requirements-to-verification lifecycle, without coupling the model to hardware-specific or operating-system-specific details.
+
+This paper proposes a lifecycle-oriented software development approach for this setting. The approach does not define a new lifecycle; it applies a V-Model-oriented chain~\cite{forsberg1991relationship} from requirements to continuous-integration (CI) quality gates to both software origins, and it pairs this chain with a layered real-time architecture that separates model-generated from manually developed software and connects them through explicit interfaces and a periodic execution model.
+
+The implementation phase of the approach is carried out on an electronic differential for electric vehicles~\cite{ehsani2018modern,haddoun2008modeling}, which serves as the case study of this paper. This article is based on the first author's master's thesis~\cite{ertekin2026thesis}, from which the case study, the reference implementation, and the experimental results are taken; the development approach is presented here in a generalized form.
+
+The research question investigated in this paper is: \emph{Can model-generated control logic and manually developed component-based embedded software be integrated within a real-time software architecture through a lifecycle-oriented development approach?}
+
+The main contributions are:
+\begin{enumerate}
+  \item a lifecycle-oriented software development approach that carries model-generated and manually developed component-based software through one traceable chain, from requirements and component requirements through detailed design, implementation, and integration to unit testing, static and complexity analysis, coverage, and CI quality gates;
+  \item a layered real-time architecture that separates model-generated from manually developed software through explicit functional ownership, which is deliberately decoupled from the execution context of the operating system;
+  \item a data-exchange and execution model in which all software exchanges data through one shared store with single-writer partitions and consistent snapshots, all tasks are released periodically from a common time base, and a wrapper adapts the task period to the model sample time; and
+  \item a reference implementation that relies only on primitives available in common embedded real-time operating systems (RTOSs), namely periodic timers, binary semaphores, and mutexes, together with a case-study evaluation through runtime traces, driving scenarios, and requirements-based verification evidence.
+\end{enumerate}
+
+The proposal is put to the test on the electronic differential, which exercises every element of the approach, from the requirements of the model and the components to the evidence produced by the CI pipeline.
+% ---- end sections/01-introduction.tex
+% ---- begin sections/02-related-work.tex
+\section{Related Work}\label{sec:related}
+
+\subsection{Model-Based Development in Embedded Software Architectures}\label{sec:related-mbd}
+MBD describes control behavior as executable models before the embedded implementation; tools such as Simulink with Embedded Coder generate C code from these models~\cite{mathworks2025ecoder}, and model-based testing carries the same models into verification~\cite{bringmann2008model}. Recent industrial work proposes MBD tool flows for heterogeneous automotive platforms and relates them to safety-oriented verification~\cite{schaefer2021future}, and a qualitative study examines how model-driven engineering is adopted for embedded control software in the German automotive industry~\cite{storrle2024industrial}. Work on the faithful implementation of models on execution platforms~\cite{caspi2003simulink,dinatale2010synthesis} concentrates on the model itself. The present paper addresses a complementary question: how model-generated code is bounded, scheduled, connected to manually developed components, and carried through a common verification lifecycle together with them.
+
+\subsection{Component-Based Development in Embedded Software Architectures}\label{sec:related-cbd}
+CBD decomposes a system into units with defined responsibilities and contractual interfaces~\cite{szyperski2002component,crnkovic2002building}. In automotive software, this principle underlies layered reference architectures that separate hardware abstraction, runtime services, and application functions~\cite{staron2017automotive,navet2008automotive,autosar2025classic}; recent studies classify technical automotive architectures~\cite{bucaioni2020technical} and model centralized electrical/electronic (E/E) software architectures~\cite{bucaioni2024modelling}. In C, components can be realized with object-oriented patterns, such as structures of function pointers as interfaces and singleton instances~\cite{gamma1994design}, which encapsulate internal state and enable test doubles for unit testing~\cite{meszaros2007xunit}. Such decomposition matters when model-generated and manually developed software are combined, because hardware-specific operations and control algorithms evolve for different reasons: a stable component boundary allows a control model to be regenerated without requiring it to implement analog-to-digital conversion (ADC), pulse-width modulation (PWM), controller area network (CAN), or RTOS services.
+
+\subsection{Integration of Model-Generated and Manually Developed Software}\label{sec:related-hybrid}
+Real-time integration builds on established scheduling and synchronization theory~\cite{liu1973scheduling,sha1990priority,buttazzo2011hard,kopetz2011realtime} and on small RTOS kernels for microcontrollers~\cite{freertos2025,labrosse2002microc}. In automotive practice, it is organized by AUTOSAR-based design, in which software components are connected through a runtime environment and their runnables are mapped to operating-system tasks~\cite{autosar2025classic}. Timing is increasingly treated at the system level: timing models are synthesized early from AUTOSAR-based designs~\cite{iyenghar2020early}, and logical execution time is applied at system level to fix when data are exchanged between software functions~\cite{gemlau2022system}. Such system-level timing has to be specified, preserved, and verified throughout the lifecycle~\cite{forsberg1991relationship,iso26262,aspice31}. Continuous integration and continuous delivery (CI/CD) makes this operational, because every change is rebuilt, tested, and analyzed, yet recent empirical studies report domain-specific problems when CI/CD is applied to cyber-physical systems~\cite{zampetti2022problems,zampetti2023continuous}. An explicit integration boundary between model-generated and manually developed software eases CI/CD, since each side can be built, tested, and gated independently.
+
+\subsection{Research Gap}\label{sec:related-gap}
+Many embedded projects combine model-generated and manually developed software in practice. Table~\ref{tab:gap} summarizes the primary focus of representative work along four dimensions: MBD, CBD and architecture, RTOS integration, and lifecycle and verification. Each of the represented lines of work concentrates on one or two of these dimensions, and the individual techniques used in this paper are established. The contribution is therefore positioned not on any single dimension, but on an approach that integrates all four within one development process, demonstrated on one case study.
+
+\begin{table}[t]
+  \caption{Primary Focus of Representative Related Work}
+  \label{tab:gap}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l c c c c@{}}
+    \toprule
+    Line of work & MBD & CBD/arch. & RTOS & LC/V \\
+    \midrule
+    Model implementation~\cite{caspi2003simulink,dinatale2010synthesis}        & $\bullet$ & $\circ$   & $\bullet$ & $\circ$ \\
+    Industrial MBD~\cite{schaefer2021future,storrle2024industrial}             & $\bullet$ & $\circ$   & $\circ$   & $\halfbullet$ \\
+    Automotive architectures~\cite{autosar2025classic,bucaioni2020technical,bucaioni2024modelling} & $\halfbullet$ & $\bullet$ & $\halfbullet$ & $\circ$ \\
+    Architecture-level timing~\cite{iyenghar2020early,gemlau2022system}        & $\halfbullet$ & $\halfbullet$ & $\bullet$ & $\circ$ \\
+    CI for CPS~\cite{zampetti2022problems,zampetti2023continuous}              & $\circ$   & $\circ$   & $\circ$   & $\bullet$ \\
+    \midrule
+    This paper (one case study)                                                & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+    \bottomrule
+    \multicolumn{5}{@{}p{0.97\columnwidth}@{}}{\scriptsize $\bullet$ primary focus, $\halfbullet$ partly addressed, $\circ$ not the primary focus (coarse classification by the authors). LC/V: lifecycle and verification integration.}
+  \end{tabular}
+\end{table}
+% ---- end sections/02-related-work.tex
+% ---- begin sections/03-approach.tex
+\section{Proposed Software Development Approach}\label{sec:arch}
+
+This section first defines the lifecycle and the design principles of the approach. It then presents the layered software architecture, the mechanism through which its components exchange data, and the real-time execution model, and it closes by showing how these elements are applied along the software lifecycle.
+
+\subsection{Lifecycle and Design Principles}\label{sec:arch-lifecycle}
+Figure~\ref{fig:lifecycle} shows the lifecycle. It does not introduce a new process model; it follows the V-Model~\cite{forsberg1991relationship} and established automotive process expectations~\cite{aspice31,iso26262}, and requires that every stage explicitly covers both software origins: (1)~system-level requirements are stated for model, operating-system, hardware-interface, and application behavior; (2)~they are decomposed into component requirements for each manually developed component and for the model interface; (3)~detailed design defines component interfaces, runnables, and their mapping to tasks; (4)~implementation produces the control model and the C components; (5)~integration connects the model-generated code to the manually developed components through a wrapper and a \DIFdel{shared data} \DIFadd{shared runtime data} interface; (6)~unit tests verify the manually developed components against unit-test requirements; (7)~static and complexity analysis and (8)~coverage measurement provide structural evidence; and (9)~a CI pipeline enforces quality gates on every change. Bidirectional trace links connect requirements with tests and reports.
+
+\begin{figure}[t]
+  \centering
+  % ---- begin figures/fig-lifecycle.tex
+\begin{tikzpicture}[node distance=1.6mm]
+  \tikzset{st/.style={blk, fill=white, text width=24mm, minimum height=12mm, font=\footnotesize}}
+  \node[st] (s1) {(1) System requirements};
+  \node[st, right=of s1] (s2) {(2) Component requirements};
+  \node[st, right=of s2] (s3) {(3) Detailed design};
+  \node[st, right=of s3] (s4) {(4) Implementation};
+  \node[st, gen, right=of s4] (s5) {(5) MBD/CBD integration};
+  \node[st, hand, below=5mm of s5] (s6) {(6) Unit testing};
+  \node[st, infra, left=of s6] (s7) {(7) Static/ complexity analysis};
+  \node[st, infra, left=of s7] (s8) {(8) Coverage};
+  \node[st, infra, fill=black!18, left=of s8] (s9) {(9) CI / quality gates};
+  \foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5, s6/s7, s7/s8, s8/s9}
+    \draw[arr] (\a) -- (\b);
+  \draw[arr] (s5) -- (s6);
+  \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, semithick, densely dashed]
+    (s9.west) -- ++(-3.2mm,0) |- node[lbl, pos=0.25, rotate=90, above]{traceability} (s1.west);
+\end{tikzpicture}
+% ---- end figures/fig-lifecycle.tex
+  \caption{Lifecycle of the proposed software development approach (V-Model-oriented). Every stage covers both model-generated and manually developed component-based software; trace links connect requirements with test and analysis evidence.}
+  \label{fig:lifecycle}
+\end{figure}
+
+Stages (3) and (5) are governed by six design principles. \emph{P1, separation of software origins:} model-generated algorithms contain neither hardware access nor operating-system logic. \emph{P2, layered functional ownership:} the software is divided into Basic Software (BSW), which owns hardware-facing services; Model-Based Software (MBSW), which owns the model-generated code and its execution; and Application Software (ASW), which owns application-level processing. \emph{P3, explicit interfaces:} layers interact only through defined data interfaces. \emph{P4, periodic, priority-ordered execution:} tasks are released periodically under RTOS control, with priorities following latency sensitivity. \emph{P5, controlled \DIFdel{shared data} \DIFadd{shared runtime data}:} \DIFdel{shared data} \DIFadd{shared runtime data}\DIFaddbegin \DIFadd{, i.e., the signals that the RTOS tasks and software components exchange in memory at runtime through the Shared Signal Store (Section~\ref{sec:arch-layers}),}\DIFaddend{} are partitioned by writer, and critical sections are kept short. \DIFaddbegin \DIFadd{The term does not refer to an external or publicly available dataset. }\DIFaddend \emph{P6, decoupled ownership and execution context:} a component belongs to the layer that defines its responsibility, whereas each of its runnables is mapped to the task whose time base it requires.
+
+\subsection{Layered Software Architecture}\label{sec:arch-layers}
+Figure~\ref{fig:architecture} shows the architecture. BSW owns hardware abstraction and low-level input/output; MBSW owns the model-generated control code and the wrapper through which it is executed; ASW owns application rules, input validation, safety-oriented constraints, and command generation. The layers do not call each other. They communicate exclusively through a Shared Signal Store (SSS), a single data interface that decouples producers from consumers and makes every data dependency between layers explicit. Following automotive usage, each exchanged data item is called a \emph{signal}: a named, typed value with one defined producer, such as an acquired sensor value, a model output, or a command. The RTOS provides task release, synchronization, and runtime services, and only BSW accesses the hardware through the hardware abstraction layer (HAL). Model-generated code is thus embedded as one controlled element of the system rather than managing hardware or RTOS services directly. Functional ownership states which layer is responsible for a function; following P6, it does not prescribe the task in which each runnable executes.
+
+\begin{figure}[t]
+  \centering
+  % ---- begin figures/fig-architecture.tex
+\begin{tikzpicture}
+  \def\colw{23mm}
+  \node[hand, text width=\colw, minimum height=12mm] (bsw)  at (0,0)    {\textbf{Basic Software}\\(BSW)\\hardware-facing I/O};
+  \node[gen,  text width=\colw, minimum height=12mm] (mbsw) at (26mm,0) {\textbf{Model-Based SW}\\(MBSW)\\generated code + wrapper};
+  \node[hand, text width=\colw, minimum height=12mm] (asw)  at (52mm,0) {\textbf{Application SW}\\(ASW)\\rules, validation, commands};
+
+  \node[part, text width=\colw] (raw)  at (0,-13mm)    {raw};
+  \node[part, text width=\colw] (proc) at (26mm,-13mm) {processed};
+  \node[part, text width=\colw] (cmd)  at (52mm,-13mm) {command};
+  \node[anchor=north, font=\scriptsize, inner sep=1pt] (ssslbl) at ($(proc.south)+(0,-0.6mm)$)
+    {\textbf{Shared Signal Store}: one writer per partition, snapshot reads};
+  \begin{scope}[on background layer]
+    \node[storebg, fit=(raw)(cmd)(ssslbl), inner sep=1.2mm] (sss) {};
+  \end{scope}
+
+  \node[infra, minimum width=78mm, anchor=north] (rtos) at ($(sss.south)+(0,-2.5mm)$)
+    {\textbf{RTOS}: periodic release (timer service, semaphores), mutexes, static allocation};
+  \node[infra, fill=black!18, minimum width=78mm, anchor=north] (hw) at ($(rtos.south)+(0,-2.5mm)$)
+    {\textbf{Hardware}: microcontroller, peripherals (ADC, PWM, CAN), sensors, actuators};
+
+  \foreach \src/\dst in {bsw/raw, mbsw/proc, asw/cmd} {
+    \draw[arr] ($(\src.south)+(-5mm,0)$) -- node[lbl, left]{write} ($(\dst.north)+(-5mm,0)$);
+    \draw[rd]  ($(\dst.north)+(5mm,0)$) -- node[lbl, right]{read} ($(\src.south)+(5mm,0)$);
+  }
+  \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, semithick]
+    (bsw.west) -- ++(-2.5mm,0) |- node[lbl, pos=0.25, rotate=90, above]{HAL} (hw.west);
+\end{tikzpicture}
+% ---- end figures/fig-architecture.tex
+  \caption{Layered architecture of the proposed approach. Blue: manually developed component-based software; green: model-generated software with its wrapper. Each task writes only its own partition of the shared signal store (solid) and reads consistent snapshots (dashed). Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{Component Interaction and Data Exchange}\label{sec:arch-data}
+The SSS adopts a lightweight communication concept inspired by the sender--receiver mechanisms of the AUTOSAR Runtime Environment (RTE)~\cite{autosar2025classic}: components never call each other directly but exchange signals through one interface, which maps every exchange onto RTOS synchronization primitives. Unlike a full AUTOSAR RTE, the SSS is limited to controlled data exchange, data ownership, and consistency management. Formally, the store is a triple of partitions
+\begin{equation}
+  S = (s_{\mathrm{raw}}, s_{\mathrm{proc}}, s_{\mathrm{cmd}}), \qquad
+  s_p = (x_p, \kappa_p, \nu_p),
+  \label{eq:store}
+\end{equation}
+where $x_p$ is the signal vector of partition $p$, $\kappa_p$ the RTOS tick of its last update, and $\nu_p \in \{0,1\}$ a validity flag. Raw signals originate from the hardware, processed signals from the model, and command signals from application logic. Each partition has exactly one writing task, namely the BSW, MBSW, and ASW tasks $\tau_B$, $\tau_M$, and $\tau_A$:
+\begin{equation}
+  \begin{aligned}
+    \mathrm{writer}(s_{\mathrm{raw}}) &= \tau_B, &\quad
+    \mathrm{writer}(s_{\mathrm{proc}}) &= \tau_M,\\
+    \mathrm{writer}(s_{\mathrm{cmd}}) &= \tau_A.
+  \end{aligned}
+  \label{eq:owner}
+\end{equation}
+Both access operations are executed under one mutex $M$:
+\begin{equation}
+  \begin{aligned}
+    \mathrm{write}_p(x)&:\; s_p \leftarrow (x, \kappa, 1), \ \text{only by } \mathrm{writer}(s_p),\\
+    \mathrm{read}()&:\; \hat{S} \leftarrow S.
+  \end{aligned}
+  \label{eq:ops}
+\end{equation}
+Because $M$ serializes writes and reads, every snapshot $\hat{S}$ equals a state of $S$ between two complete writes, so that no consumer observes a partially updated partition. Snapshot consistency does not, by itself, ensure that all signals in a snapshot originate from the same execution cycle. The stored timestamps and validity flags can support application-specific freshness checks, where implemented. Critical sections are limited to copying, and RTOS queues can complement the store where ordered event transfer is required. Because partitions are assigned to writing tasks rather than to components, the single-writer rule of~\eqref{eq:owner} holds per task and is unaffected by P6. Each signal therefore has one producer, each consumer a consistent view, and a component depends only on the store's interface contract, which keeps the model-generated code replaceable at the interface level.
+
+\subsection{Real-Time Execution Model}\label{sec:arch-exec}
+A timer service with base period $T_0$ advances a common counter $c$. Task $\tau_d$, $d \in \{B, M, A\}$, blocks on a binary semaphore $S_d$, which the timer service releases whenever $c \bmod k_d = 0$, giving phase-aligned task periods
+\begin{equation}
+  T_d = k_d\,T_0, \qquad k_d \in \mathbb{N}^{+}.
+  \label{eq:period}
+\end{equation}
+A released task executes its runnables, writes its own SSS partition, and blocks again. Hardware interaction uses the shortest period and highest priority, model execution intermediate values, and application processing the longest period and lowest priority. With $T_B < T_M < T_A$, this assignment coincides with rate-monotonic ordering~\cite{liu1973scheduling}. The resulting periodic execution structure provides a basis for application-specific timing and schedulability analysis, if required. Such analysis must use actual task execution bounds, priorities, synchronization effects, release behavior, and deadlines; it is not claimed as part of the present feasibility evaluation.
+
+Runnables are mapped to tasks by time base rather than by layer (P6). A runnable that must stay aligned with the model step can therefore execute in $\tau_M$ even if its component is owned by ASW. For the simple wrapper used here, the model sample time is a positive integer multiple of the MBSW task period. The wrapper executes the generated step function on every $N$-th activation and holds its most recently computed outputs between step executions, giving
+\begin{equation}
+  T_s = N\,T_M, \qquad N \in \mathbb{N}^{+},
+  \label{eq:modelrate}
+\end{equation}
+where $T_s$ is the model sample time and $T_M$ the MBSW task period. Other sample-time relationships require a different scheduling or rate-adaptation strategy; the model-generated code itself is not modified.
+
+\subsection{Application Along the Software Lifecycle}\label{sec:arch-application}
+The elements above are not added at the end of development; each one is introduced at a defined lifecycle stage and verified at its counterpart. Layer ownership and signal definitions are fixed together with the component requirements (stage 2) and become the interface contract of the detailed design (stage 3). The mapping of runnables to tasks and the periods of~\eqref{eq:period} are design decisions of stage 3 and the basis of any later timing analysis. The wrapper is the single integration artifact of stage 5, so that a regenerated model re-enters the lifecycle without manual changes to model-generated code. Because every manually developed component can be built and tested against stubs, stages 6--9 run automatically on every change. Traceability therefore does not stop at the model or at the manually developed code; it spans both software origins and the architecture that connects them, which is what makes the approach lifecycle-oriented rather than merely architectural.
+% ---- end sections/03-approach.tex
+% ---- begin sections/04-implementation.tex
+\section{Reference Implementation}\label{sec:impl}
+
+\subsection{Implementation Environment}\label{sec:impl-env}
+The approach was instantiated on an STM32F407VG microcontroller (Arm Cortex-M4F with a floating-point unit) running FreeRTOS~\cite{freertos2025}. Hardware-facing software uses the STM32 HAL, and FreeRTOS provides tasks, software timers, binary semaphores, and mutexes. The manually developed software is written in C as encapsulated components with explicit interfaces and built with Makefiles. The control model was developed in MATLAB/Simulink and converted to C with Embedded Coder~\cite{mathworks2025ecoder}. Runtime behavior is recorded with SEGGER SystemView~\cite{segger2025systemview}. All RTOS objects, including the kernel idle and timer-service tasks, are created from statically allocated buffers before the scheduler starts, which removes heap fragmentation from the runtime.
+
+\subsection{Component-Based Software Implementation}\label{sec:impl-components}
+C offers no language-level notion of components or interfaces; without a convention, manually developed embedded code tends to share global state and to couple modules directly, which hinders independent testing, replacement, and traceability to requirements. The manually developed software therefore follows an object-oriented C (OOC) component structure with a \emph{definition} header (types, status codes, and interface pointers), a \emph{public} header (constructor, instance access, and runnables), and a \emph{private} implementation. Interfaces are structures of function pointers bound in the constructor, so that hardware drivers can be replaced by stubs or mocks in unit tests~\cite{meszaros2007xunit}; components that exist once per system are singletons~\cite{gamma1994design}. Each component provides an initialization runnable and a refresh runnable, which is either time-triggered by the RTOS or invoked by another component.
+
+Start-up and operating modes are governed by a state machine. A dedicated orchestration component executes this state machine: it constructs every component exactly once, drives the start-up phases (\emph{preInit}, \emph{init}, \emph{routine}, \emph{process}, \emph{suspend}) in a fixed order, and reverts to a fail-safe mode on invalid states or initialization errors. A separate operating-system orchestrator creates and supervises the RTOS objects, so that no application component manipulates the operating system directly.
+
+Peripheral access is encapsulated in BSW components. An ADC adapter, for example, reads the analog inputs and provides them as raw signals together with a validity flag. ASW components receive these raw signals, condition them, and implement control and application logic on top of them without accessing hardware.
+
+\subsection{Model-Based Software Integration}\label{sec:impl-model}
+Embedded Coder produces the model-generated code from the Simulink model with the embedded real-time (ERT) target and regenerates it whenever the model changes. The code follows the usual ERT pattern: an \texttt{initialize()} function, a \texttt{step()} function, and two global structures, \texttt{rtU} for root inputs and \texttt{rtY} for root outputs. The step function has no side effects beyond these structures and contains no timing or blocking calls. Figure~\ref{fig:integration} summarizes how this code is connected to the runtime, and Listing~\ref{lst:wrapper} shows the wrapper.
+
+On its first invocation, the wrapper initializes the model. On each MBSW activation, it increments a counter; when the counter reaches the integer ratio $N$ in~\eqref{eq:modelrate}, it copies the inputs into \texttt{rtU}, executes \texttt{step()}, and returns the outputs from \texttt{rtY}. Between step executions, it returns the outputs of the most recent step. Before the first step execution, the returned outputs are those left by \texttt{initialize()}; they are not a model-computed control result, and no explicit output-validity policy is defined for this interval. The RTOS is therefore the only time source, and replacing or regenerating the model affects only the wrapper, provided that the root interface and sample time remain compatible.
+
+\begin{figure}[t]
+  \centering
+  % ---- begin figures/fig-integration.tex
+\begin{tikzpicture}
+  \node[gen, text width=16mm, minimum height=10mm] (sim)  at (0,0)    {\textbf{Simulink}\\ control model};
+  \node[gen, text width=26mm, minimum height=10mm] (code) at (46mm,0) {\textbf{Generated C}\\ \texttt{initialize()}, \texttt{step()}\\ inputs \texttt{rtU}, outputs \texttt{rtY}};
+  \draw[arr] (sim) -- node[lbl, above]{Embedded Coder} node[lbl, below]{(ERT target)} (code);
+  \begin{scope}[on background layer]
+    \node[grp, fit=(sim)(code), inner ysep=3.2mm, label={[lbl, anchor=south west]north west:model domain: no RTOS or hardware dependencies}] {};
+  \end{scope}
+
+  \node[hand, text width=26mm, minimum height=11mm] (wrap) at (46mm,-19mm)
+    {\textbf{Wrapper}\\ lazy initialization, I/O mapping,\\ rate adaptation, output hold};
+  \node[gen, text width=15mm, minimum height=11mm] (run) at (13mm,-19mm) {\textbf{MBSW runner}\\ periodic task};
+  \node[infra, text width=9mm, minimum height=11mm] (os) at (-10mm,-19mm) {\textbf{RTOS}};
+  \node[part, text width=22mm] (sss) at (13mm,-31mm) {Shared Signal Store};
+
+  \draw[arr] (os) -- node[lbl, above]{$S_M$} (run);
+  \draw[arr] (run) -- node[lbl, above]{call} node[lbl, below]{each activation} (wrap);
+  \draw[arr] ($(wrap.north)+(-7mm,0)$) -- node[lbl, left]{\texttt{rtU}, \texttt{step()} every $N$} ($(code.south)+(-7mm,0)$);
+  \draw[rd]  ($(code.south)+(7mm,0)$) -- node[lbl, right]{\texttt{rtY}} ($(wrap.north)+(7mm,0)$);
+  \draw[arr] ($(run.south)+(-4mm,0)$) -- node[lbl, left]{processed} ($(sss.north)+(-4mm,0)$);
+  \draw[rd]  ($(sss.north)+(4mm,0)$) -- node[lbl, right]{snapshot} ($(run.south)+(4mm,0)$);
+\end{tikzpicture}
+% ---- end figures/fig-integration.tex
+  \caption{Integration of model-generated control code. The generated code is confined to the model domain; the wrapper maps inputs and outputs and adapts the MBSW period to the model sample time ($T_s = N\,T_M$), and the MBSW task exchanges data only through the SSS.}
+  \label{fig:integration}
+\end{figure}
+
+\lstset{style=ccode}
+\begin{lstlisting}[float=t, caption={Wrapper of the model-generated code (simplified).}, label={lst:wrapper}]
+static uint8_t  s_inited = 0;
+static uint16_t s_cnt    = 0;
+
+void Ack_Step(float gas_kmh, float steer_deg,
+              float *inner_kmh, float *outer_kmh)
+{
+  if (!s_inited) {                    /* lazy init */
+    DifferentialAlgorithmController_initialize();
+    s_inited = 1;
+  }
+  /* step on every N-th call, else hold outputs */
+  if ((++s_cnt % (uint16_t)ACK_CALL_EVERY_N) != 0u) {
+    if (inner_kmh) *inner_kmh = rtY.InnerMotorSpeed;
+    if (outer_kmh) *outer_kmh = rtY.OuterMotorSpeed;
+    return;
+  }
+  rtU.Gas           = gas_kmh;
+  rtU.SteeringAngle = steer_deg;
+  DifferentialAlgorithmController_step();
+  if (inner_kmh) *inner_kmh = rtY.InnerMotorSpeed;
+  if (outer_kmh) *outer_kmh = rtY.OuterMotorSpeed;
+}
+\end{lstlisting}
+
+\subsection{RTOS-Based Scheduling and Synchronization}\label{sec:impl-rtos}
+For systems of this kind, we recommend releasing all periodic tasks from a single time base: one software timer, serviced by the kernel timer service, advances the common counter of~\eqref{eq:period} and gives the binary semaphores of the BSW, MBSW, and ASW tasks according to their division ratios, while periods and priorities follow the latency sensitivity of the layers. Table~\ref{tab:tasks} gives an example configuration, as used in the reference implementation. A state-manager (SM) task, which executes the orchestration state machine together with the operating-system orchestrator (OSM), runs in a separate fixed-phase cycle, independently of the semaphore-released tasks.
+
+\begin{table}[t]
+  \caption{Example Task Configuration}
+  \label{tab:tasks}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l c c l >{\raggedright\arraybackslash}p{2.35cm}@{}}
+    \toprule
+    Task & Period & Prio. & Release & Responsibility \\
+    \midrule
+    BSW    & 1~ms  & high   & semaphore      & hardware I/O \\
+    MBSW   & 5~ms  & medium & semaphore      & model step via wrapper \\
+    ASW    & 10~ms & low    & semaphore      & application logic \\
+    SM/OSM & 10~ms & ---    & periodic delay & state machine, OS orchestration \\
+    \bottomrule
+    \multicolumn{5}{@{}p{0.97\columnwidth}@{}}{\scriptsize Layer examples: BSW, ADC adapter reading the analog inputs; MBSW, wrapper and model-generated controller; ASW, input conditioning and speed control.}
+  \end{tabular}
+\end{table}
+
+The wrapper is central to this synchronization. Because the model step is invoked from one task with a known period, and rate adaptation~\eqref{eq:modelrate} is performed in the wrapper, the sample time of the model can be matched to the task schedule without changing either of them. From a software-process perspective, model-generated code is never edited manually: it is regenerated whenever the model changes, and all adaptation to the runtime resides in the manually maintained wrapper, so that regeneration invalidates neither the integration nor its tests.
+
+Writes and snapshot reads of the SSS are protected by a statically allocated mutex with priority inheritance, which bounds priority inversion~\cite{sha1990priority}; updates are never performed from interrupt service routines.
+% ---- end sections/04-implementation.tex
+% ---- begin sections/05-case-study.tex
+\section{Case Study: Electronic Differential Control}\label{sec:case}
+
+The approach is applied to an electronic differential as follows. The control law is developed as a Simulink model and integrated as MBSW; the acquisition and conditioning of the driver inputs are implemented as manually developed BSW and ASW components; and all parts are integrated, scheduled, and verified according to the lifecycle, architecture, and execution model proposed above.
+
+\subsection{Electronic Differential Control Model}\label{sec:case-model}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\columnwidth]{ackermann-geometry}
+  \caption{Ackermann-based electronic differential model used as the case study: turning radius $R$, track width $W$, wheelbase $L$, and front-wheel steering angles $\delta_L$, $\delta_R$ about the instantaneous center of rotation. Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:ackermann}
+\end{figure}
+In a vehicle with independently driven wheels, an electronic differential replaces the mechanical differential by computing a separate speed reference for each driven wheel~\cite{ehsani2018modern,haddoun2008modeling}. During a turn, the inner and outer wheels travel on arcs of different radii and therefore require different speeds. The case study uses Ackermann steering geometry~\cite{rajamani2012vehicle,gillespie1992fundamentals} to model this relationship (Figure~\ref{fig:ackermann}). For a central reference steering angle $\delta \neq 0$ and wheelbase $L$, the turning radius about the instantaneous center of rotation is
+\begin{equation}
+  R = \frac{L}{\tan\lvert\delta\rvert}.
+  \label{eq:radius}
+\end{equation}
+With track width $W$, the inner and outer wheels follow radii $R \mp W/2$, and for a vehicle speed $v$ their speed references are
+\begin{equation}
+  v_{\mathrm{in}} = v\,\frac{R - W/2}{R}, \qquad
+  v_{\mathrm{out}} = v\,\frac{R + W/2}{R}.
+  \label{eq:wheelspeed}
+\end{equation}
+For $\delta = 0$, the radius is unbounded and $v_{\mathrm{in}} = v_{\mathrm{out}} = v$. Combining~\eqref{eq:radius} and~\eqref{eq:wheelspeed} gives the wheel-speed difference
+\begin{equation}
+  \Delta v = v_{\mathrm{out}} - v_{\mathrm{in}} = \frac{v\,W\tan\lvert\delta\rvert}{L},
+  \label{eq:diff}
+\end{equation}
+which grows linearly with the vehicle speed and with the tangent of the steering angle and is used to interpret the scenario results. The Ackermann relationship is an established kinematic model and is not claimed as a contribution; it provides a compact but meaningful real-time control function with continuous inputs, nonlinear processing, and multiple outputs.
+
+\subsection{Model-Based Control Implementation}\label{sec:case-impl}
+The equations were implemented in Simulink as conditionally executed subsystems for positive, negative, and zero steering angle, with the vehicle-speed reference $v$ (km/h) and the steering angle $\delta$ (degrees) as single-precision root inputs, the two wheel-speed references as root outputs, and the vehicle parameters embedded as constants ($L = 2.7$~m, $W = 1.6$~m). The generated step function evaluates the sign of $\delta$ and computes~\eqref{eq:radius} and~\eqref{eq:wheelspeed} accordingly; scheduling, hardware access, and data synchronization remain with the wrapper and the surrounding components.
+
+\subsection{Mapping to the Proposed Approach}\label{sec:case-mapping}
+Table~\ref{tab:mapping} shows how the case study instantiates the example configuration of Table~\ref{tab:tasks}: every row has a concrete counterpart, and no communication path outside the SSS is introduced. The ASW processors condition their inputs by normalization, dead band, optional low-pass filtering, slew-rate limiting, clamping, and, for steering, a scalar Kalman filter. The orchestration components run in a fixed-phase 10~ms cycle with \texttt{vTaskDelayUntil()}, and all RTOS objects are statically allocated.
+
+\begin{table}[t]
+  \caption{Mapping of the Example Configuration to the Case Study}
+  \label{tab:mapping}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{1.25cm} >{\raggedright\arraybackslash}p{6.8cm}@{}}
+    \toprule
+    Element & Case-study realization (executing task) \\
+    \midrule
+    BSW      & \texttt{AnalogSignalAdapter}, ADC via STM32 HAL (BSW task) \\
+    MBSW     & Simulink Ackermann model and wrapper (MBSW task) \\
+    ASW      & \texttt{SteeringAngleProcessor}, \texttt{GasProcessor}, \texttt{BrakeProcessor}; conditioning (ASW task), speed shaping (MBSW task) \\
+    SSS      & \texttt{SharedSignalStore}: raw, processed, command partitions \\
+    SM/OSM   & \texttt{ECUStateManager}, \texttt{OSManager} (SM task) \\
+    Platform & FreeRTOS with static allocation; STM32F407VG \\
+    Tracing  & SEGGER SystemView, on-line variable monitoring \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Runtime Integration}\label{sec:case-runtime}
+Figure~\ref{fig:sequence} summarizes how the approach is realized at runtime and shows the decoupling of ownership and execution context (P6). The speed-shaping runnables convert the throttle command into a vehicle-speed reference through a first-order lag and apply brake- and drag-dependent deceleration to it. They are owned by the ASW components \texttt{GasProcessor} and \texttt{BrakeProcessor}, which define their behavior and requirements, but they execute in the MBSW task, so that every speed update shares the time base of the model step; their outputs are written through the processed partition. One cycle thus traverses the three integration boundaries of the approach: \emph{hardware-to-software}, where BSW publishes the potentiometer signals as raw data; \emph{software-to-model}, where MBSW reads the conditioned commands, runs speed shaping and the wrapper, and publishes the processed outputs; and \emph{model-to-application}, where ASW consumes raw and processed signals and publishes the commands for the next cycle.
+
+\begin{figure}[t]
+  \begin{figbleed}
+  \includegraphics[width=0.85\fulllength]{runtime-sequence}
+  \end{figbleed}
+  \caption{Runtime integration in the case study. The timer service triggers the BSW, MBSW, and ASW tasks; the MBSW task executes the wrapper, the model-generated controller, and the ASW-owned speed-shaping runnables (\texttt{ruSpeedLag}, \texttt{ruApplyOnSpeed}); all tasks exchange raw, processed, and command signals through the SSS (mutex-protected writes, snapshot reads). Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:sequence}
+\end{figure}
+% ---- end sections/05-case-study.tex
+% ---- begin sections/06-evaluation.tex
+\section{Experimental Setup and Evaluation}\label{sec:eval}
+
+The evaluation examines whether the architecture executes in the intended periodic organization, whether the electronic differential behaves as expected in representative scenarios, and whether the implementation is supported by systematic verification evidence.
+
+\subsection{Experimental Setup}\label{sec:eval-setup}
+A steering and pedal assembly provides representative driver inputs (Figure~\ref{fig:setup}): 3D-printed parts on an aluminum profile, a 15/54 gear stage that amplifies the steering potentiometer over $\pm 450^{\circ}$, and 10~k$\Omega$ pedal potentiometers with return springs. The analog signals are acquired by the BSW of the STM32F407VG target, which executes the complete reference implementation. Task execution is recorded with SEGGER SystemView, and internal signals, such as the command, speed, and wheel-speed references, are monitored on-line during the scenarios.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{experimental-setup}
+  \caption{Steering and pedal assembly used to generate driver inputs for the electronic differential case study. Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:setup}
+\end{figure}
+
+\subsection{Real-Time Execution Evaluation}\label{sec:eval-rt}
+Figure~\ref{fig:systemview} shows a SystemView recording of the reference implementation. The task timeline exhibits a recurring pattern: activity of the timer-service task is followed by execution of the MBSW, BSW, and ASW tasks in compact bursts, and the processor returns to the idle task between bursts; the CPU-load view reflects the same grouping. This observed behavior is consistent with the intended semaphore-based periodic release, in which tasks remain blocked until their semaphore is given.
+
+Table~\ref{tab:rtevidence} states which timing metrics the available material supports. It contains the rendered trace of Figure~\ref{fig:systemview} but not the raw recording, and the interval annotations of the trace have no documented reference events; execution times, jitter, CPU utilization, and deadline-miss counts are therefore not reported or estimated, and no worst-case execution time (WCET) is claimed. The evidence documents the observed execution organization over the recorded interval of less than 50~ms; it is not a schedulability proof.
+
+\begin{table}[t]
+  \caption{Real-Time Evidence Available for the Evaluated Implementation}
+  \label{tab:rtevidence}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Status in This Paper} & \textbf{Basis} \\
+    \midrule
+    Periods, priorities          & Configured                         & Table~\ref{tab:tasks} \\
+    Release pattern, task order  & Observed qualitatively             & Figure~\ref{fig:systemview}a \\
+    CPU utilization              & Observed qualitatively; not quantified & Figure~\ref{fig:systemview}b \\
+    Execution time (mean, max.)  & Not reported                       & Raw recording not available \\
+    Release jitter               & Not reported                       & Raw recording not available \\
+    Deadline misses              & Not recorded                       & Overrun counters implemented \\
+    WCET                         & Not measured                       & --- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+  \begin{figbleed}
+  \includegraphics[width=0.85\fulllength]{systemview-trace}
+  \end{figbleed}
+  \caption{Runtime behavior of the reference implementation recorded with SEGGER SystemView: (a) task execution timeline and (b) CPU load on the single processor core. Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:systemview}
+\end{figure}
+
+\subsection{Functional Scenario Evaluation}\label{sec:eval-func}
+The electronic differential was exercised in eighteen predefined driving scenarios in three groups: eight nominal scenarios (e.g., speed steps, steering sweeps, and combined ramps), five deceleration and braking scenarios, and five composite maneuvers (e.g., lane change, urban stop-and-go, and double-lane avoidance). Figure~\ref{fig:scenarios} shows four representative cases; in each case, the upper panel shows the vehicle-speed reference and steering angle, and the lower panels show the two wheel-speed references and, where applicable, the brake command.
+
+\emph{Multi-frequency steering sweep} (Figure~\ref{fig:sc-sweep}). At approximately constant speed, sinusoidal steering segments of increasing frequency, separated by neutral pauses, produce anti-phase wheel-speed references about the common speed; the outer-side channel always receives the higher value, and no residual offset remains in the pauses.
+
+\emph{Simultaneous throttle and steering ramp} (Figure~\ref{fig:sc-ramp}). With concurrent triangular speed and steering profiles, the wheel-speed difference is largest near the speed maximum and vanishes near standstill, consistent with the proportionality to $v$ in~\eqref{eq:diff}; no coupling of the steering input into the speed channel is visible.
+
+\emph{Emergency braking} (Figure~\ref{fig:sc-brake}). A maximum brake step, applied three times from cruising speed, decreases the speed monotonically to standstill without overshoot, while the application-level guard keeps the steering command within approximately $\pm 5^{\circ}$. The scenario thus exercises the interaction between ASW rules and MBSW execution rather than the Ackermann model alone.
+
+\emph{Double-lane avoidance} (Figure~\ref{fig:sc-lane}). Steering switches direction with an amplitude of approximately $20$--$25^{\circ}$, combined with short brake pulses; the wheel-speed references diverge with a sign reversal at the second lane change, follow the speed reduction, and converge once the maneuver ends.
+
+Across the four cases, the sign and relative magnitude of the wheel-speed difference follow the kinematic relations~\eqref{eq:wheelspeed}--\eqref{eq:diff}, and no discontinuities, sustained oscillations, or residual offsets appear at transitions between scenario segments.
+
+\begin{figure}[t]
+  \begin{figbleed}
+  \subfloat[Multi-frequency steering sweep\label{fig:sc-sweep}]{\includegraphics[width=0.47\fulllength]{scenario-steering-sweep}}\hfill
+  \subfloat[Simultaneous throttle and steering ramp\label{fig:sc-ramp}]{\includegraphics[width=0.47\fulllength]{scenario-throttle-steering-ramp}}\\[1mm]
+  \subfloat[Emergency braking\label{fig:sc-brake}]{\includegraphics[width=0.47\fulllength]{scenario-emergency-braking}}\hfill
+  \subfloat[Double-lane avoidance\label{fig:sc-lane}]{\includegraphics[width=0.47\fulllength]{scenario-double-lane}}
+  \end{figbleed}
+  \caption{Representative functional scenarios (speeds in km/h, steering angle in degrees, brake command normalized to $[0,1]$, time in seconds). Within each subfigure, the panels show the vehicle-speed reference and steering angle, the two wheel-speed references, and (where applicable) the brake command. Adapted from~\cite{ertekin2026thesis}.}
+  \label{fig:scenarios}
+\end{figure}
+
+\subsection{Verification Evidence}\label{sec:eval-verif}
+Verification instantiates stages 6--9 of the lifecycle in Figure~\ref{fig:lifecycle} and closes the trace links of stages 1 and 2. High-level requirements are decomposed into component-level requirements, which inform implementation and corresponding unit-test requirements. A traceability structure links requirements, implementation artifacts, tests, and analysis reports. The \texttt{BrakeProcessor} provides a representative example of this workflow: Figure~\ref{fig:verifexample} illustrates a requirement together with a related implementation excerpt, an illustrative unit test, and the CI pipeline~\cite{humble2010continuous}. Unit testing with CUnit~\cite{cunit2025}, static analysis with Cppcheck~\cite{cppcheck2025}, complexity analysis with Lizard~\cite{lizard2025}, and coverage analysis with gcovr~\cite{gcovr2025} provide complementary verification evidence; a gate violation fails the job, except for the mean cyclomatic complexity~\cite{mccabe1976complexity} and branch coverage, which trigger a refactoring plan or additional tests. Hardware-dependent interfaces are replaced by stubs where appropriate so that component tests can run under controlled conditions. The recorded CI run for this representative component completed successfully under the configured quality-gate policy. This evidence applies to the representative component only and is not a verification of all model-generated code. Testing the component in both Windows and containerized Linux environments provides limited evidence of build reproducibility, but does not establish full platform portability under ISO/IEC~25010~\cite{iso25010}.
+
+\begin{figure}[t]
+  \begin{figbleed}
+  % ---- begin figures/fig-verification-example.tex
+\begin{minipage}[t]{0.235\textwidth}
+  \vspace{0pt}
+  {\scriptsize\textbf{(a) Component requirement}}\\[1pt]
+  \fbox{\parbox{0.93\linewidth}{\scriptsize\raggedright
+    \textbf{REQ-BRKP-13.} Between two consecutive cycles, the change of the brake command
+    shall not exceed \texttt{slew\_up\_per\_tick} when increasing and
+    \texttt{slew\_down\_per\_tick} when decreasing; the result shall be clamped to $[0,1]$.\\[2pt]
+    $\rightarrow$ unit-test requirement \textbf{UTR-BRKP-13}}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+  \vspace{0pt}
+  {\scriptsize\textbf{(b) Implementation (excerpt)}}\\[1pt]
+  \begin{lstlisting}[style=cexcerpt]
+float BrakeProcessor_ApplySlew_Impl(float x,
+        float prev, const dtBrkConfig* c)
+{
+    float delta = x - prev;
+    if (delta > 0.0f) {
+        if (delta > c->slew_up_per_tick)
+            delta = c->slew_up_per_tick;
+    } else {
+        if (-delta > c->slew_down_per_tick)
+            delta = -c->slew_down_per_tick;
+    }
+    return brk_clampf01(prev + delta);
+}
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+  \vspace{0pt}
+  {\scriptsize\textbf{(c) Unit test (illustrative)}}\\[1pt]
+  \begin{lstlisting}[style=cexcerpt]
+/* UTR-BRKP-13 */
+void TC_Slew_LimitedStep(void)
+{
+    dtBrkConfig c = {0};
+    c.slew_up_per_tick   = 0.05f;
+    c.slew_down_per_tick = 0.02f;
+    CU_ASSERT_DOUBLE_EQUAL(
+      BrakeProcessor_ApplySlew_Impl(1.0f, 0.0f, &c),
+      0.05, 1e-3);
+    CU_ASSERT_DOUBLE_EQUAL(
+      BrakeProcessor_ApplySlew_Impl(0.0f, 1.0f, &c),
+      0.98, 1e-3);
+}
+\end{lstlisting}
+\end{minipage}
+
+\vspace{2mm}
+\begin{tikzpicture}[node distance=6mm]
+  \tikzset{
+    stage/.style={blk, fill=black!8, text width=24mm, minimum height=6mm, font=\scriptsize\bfseries},
+    gate/.style={font=\scriptsize, align=center, text width=26mm, inner sep=1pt},
+  }
+  \node[font=\scriptsize\bfseries, anchor=south west] (lbl) at (0,0) {(d) CI pipeline};
+  \node[stage, anchor=north west] (b) at (0,-2mm) {build};
+  \node[stage, right=of b] (t) {test};
+  \node[stage, right=of t] (a) {analyze};
+  \node[stage, right=of a] (r) {report};
+  \node[stage, right=of r] (d) {deploy};
+  \foreach \x/\y in {b/t, t/a, a/r, r/d} \draw[arr] (\x) -- (\y);
+  \node[gate, below=0.8mm of b] {same Makefile targets\\ in Docker image};
+  \node[gate, below=0.8mm of t] {CUnit: all tests pass};
+  \node[gate, below=0.8mm of a] {Cppcheck: 0 errors\\ Lizard: CCN max.\ $< 24$, mean $< 20$};
+  \node[gate, below=0.8mm of r] {gcovr: line $> 90\,\%$,\\ branch $> 70\,\%$};
+  \node[gate, below=0.8mm of d] {HTML reports published};
+\end{tikzpicture}
+% ---- end figures/fig-verification-example.tex
+  \end{figbleed}
+  \caption{Representative requirements-to-verification workflow: (a)~component requirement, (b)~corresponding implementation excerpt, (c)~illustrative unit test, and (d)~continuous-integration stages and quality gates.}
+  \label{fig:verifexample}
+\end{figure}
+% ---- end sections/06-evaluation.tex
+% ---- begin sections/07-discussion.tex
+\section{Results and Discussion}\label{sec:discussion}
+
+\subsection{Integration Within the Development Approach}\label{sec:disc-integration}
+The proposed approach establishes a common development lifecycle and an explicit architectural integration contract for model-generated and manually developed component-based software. This contract specifies functional ownership, data-exchange interfaces, execution contexts, and model integration boundaries, while the lifecycle links these decisions to requirements and verification activities. The reference implementation demonstrates how these elements can coexist in a single embedded control system.
+
+Within the evaluated electronic-differential case study, the runtime observations, functional scenarios, and representative component-level verification artifacts support the feasibility of the proposed integration approach. They do not establish superiority over alternative engineering processes or execution platforms.
+
+\subsection{Real-Time Behavior}\label{sec:disc-rt}
+The execution model explicitly defines task periods, priorities, release mechanisms, and synchronization boundaries. This allows established timing-analysis and schedulability methods to be applied when an application requires them, provided that the complete task set and relevant blocking and release effects are included.
+
+In the reference implementation, SystemView traces illustrate the observed task organization. They do not establish quantitative timing bounds or a formal real-time guarantee. The primary focus is the development and integration approach rather than a schedulability proof (Table~\ref{tab:rtevidence}).
+
+\subsection{Modularity and Separation of Concerns}\label{sec:disc-modularity}
+The architecture localizes change: hardware interaction in BSW, the control model in MBSW and its wrapper, and application rules in ASW. Code generation alone does not yield such modularity; it results from the surrounding interface and runtime design, and the lifecycle reinforces it through component-level requirements and tests.
+
+\subsection{Limitations}\label{sec:disc-limits}
+The evidence is limited to one embedded control case study and establishes feasibility rather than general effectiveness. The work does not quantify performance improvements over competing development approaches, development time or cost reductions, or portability across different RTOS and microcontroller platforms. Formal real-time guarantees, hardware-in-the-loop (HIL) validation, and systematic system-level fault injection are outside the reported evaluation. Detailed requirements-to-test evidence is shown for one representative component, and the architecture is AUTOSAR-inspired rather than AUTOSAR-conformant. Further case studies and comparative evaluations are needed to assess these properties.
+
+\subsection{Answer to the Research Question}\label{sec:disc-rq}
+Within the evaluated implementation, the evidence supports the feasibility of integrating model-generated control logic and manually developed component-based embedded software within a real-time software architecture through a lifecycle-oriented development approach, provided that the approach explicitly defines:
+{\renewcommand{\labelenumi}{(\roman{enumi})}%
+\begin{enumerate}
+  \item the functional ownership of the software layers and its mapping to execution contexts;
+  \item the lifecycle and wrapper behavior of the model;
+  \item the RTOS execution and synchronization rules;
+  \item the ownership and consistency of \DIFdel{shared data} \DIFadd{shared runtime data}; and
+  \item trace links from requirements to verification evidence.
+\end{enumerate}}
+Accordingly, the electronic differential provides one implementation example of this pattern. Other periodically executed control models may be integrated under the same architectural rules, but broader effectiveness remains to be evaluated in additional systems.
+
+\subsection{Comparison With Existing Approaches}\label{sec:disc-comparison}
+Table~\ref{tab:comparison} compares the approach with two representative integration styles. AUTOSAR offers a comprehensive integration framework, with a configuration and tooling effort aimed at large automotive programs~\cite{autosar2025classic}; model-implementation approaches preserve model semantics on the platform~\cite{caspi2003simulink,dinatale2010synthesis} but leave manually developed components and the lifecycle out of scope. The proposed approach lies between the two: a lightweight integration architecture for microcontroller-scale systems that covers the lifecycle up to CI evidence, at the price of a narrower evidence base.
+
+\begin{table}[t]
+  \caption{Comparison With Representative Integration Styles}
+  \label{tab:comparison}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{2.05cm}@{}}
+    \toprule
+    Aspect & AUTOSAR Classic~\cite{autosar2025classic} & Model implementation~\cite{caspi2003simulink,dinatale2010synthesis} & This work \\
+    \midrule
+    Integration boundary & RTE, component ports & semantics-preserving code & wrapper and SSS \\
+    Data exchange & sender/receiver via RTE & inter-task buffers & single-writer snapshot store \\
+    Execution & OS tasks with mapped runnables & multitask or time-triggered & timer-released periodic tasks \\
+    Lifecycle and CI & external (process standards) & not in scope & V-Model chain to CI gates \\
+    Tooling characteristics & extensive configuration toolchain & model and code-generation tools & Makefiles, CI, open tools \\
+    Evidence & industrial adoption & model and platform level & one case study \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% ---- end sections/07-discussion.tex
+% ---- begin sections/08-conclusion.tex
+\section{Conclusions}\label{sec:conclusion}
+
+This paper proposed a lifecycle-oriented software development approach for integrating model-generated control logic with manually developed component-based software in real-time embedded systems: a layered architecture with explicit ownership, a single-writer signal store, and a wrapper around the model-generated code define the integration, and a traceable chain from requirements to CI quality gates provides its evidence. An electronic-differential case study on an embedded RTOS supports its feasibility. Future work will quantify timing from raw execution traces, add HIL and fault-injection experiments, and apply the approach to further applications and platforms.
+% ---- end sections/08-conclusion.tex
+
+%=================================================================
+% Back matter (MDPI template order).
+\vspace{6pt}
+
+\authorcontributions{Conceptualization, A.E. and M.E.; methodology, A.E.; software, A.E.; validation, A.E.; writing---original draft preparation, A.E.; writing---review and editing, M.E.; supervision, M.E. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+\institutionalreview{Not applicable.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{\DIFdel{The data supporting the findings of this study are available from the corresponding author upon reasonable request.} \DIFadd{No external, third-party, or public datasets were used in this study; the term ``shared runtime data'' denotes signals exchanged between software tasks at runtime. The source code of the case-study application is publicly available in the GitLab repository eds\_application at }{\color{blue}\url{https://gitlab.com/heaven1925/eds_application}}\DIFadd{. Other data supporting the findings of this study are available from the corresponding author upon reasonable request.}}
+
+\acknowledgments{This article is based on the master's thesis of A.E., supervised by M.E., at the Graduate School of Natural and Applied Sciences, Ege University~\cite{ertekin2026thesis}. During the preparation of this manuscript, the authors used generative AI tools for the purposes of language editing, text revision, and LaTeX formatting. The authors have reviewed and edited the output and take full responsibility for the content of this publication.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\abbreviations{Abbreviations}{%
+The following abbreviations are used in this manuscript:\\
+
+\noindent
+\begin{tabular}{@{}ll}
+ADC     & Analog-to-digital conversion\\
+ASW     & Application Software\\
+AUTOSAR & AUTomotive Open System ARchitecture\\
+BSW     & Basic Software\\
+CAN     & Controller area network\\
+CBD     & Component-Based Development\\
+CCN     & Cyclomatic complexity number\\
+CI      & Continuous integration\\
+CI/CD   & Continuous integration and continuous delivery\\
+CPU     & Central processing unit\\
+E/E     & Electrical/electronic\\
+ERT     & Embedded real-time\\
+HAL     & Hardware abstraction layer\\
+HIL     & Hardware-in-the-loop\\
+MBD     & Model-Based Development\\
+MBSW    & Model-Based Software\\
+OOC     & Object-oriented C\\
+OSM     & Operating-system orchestrator\\
+PWM     & Pulse-width modulation\\
+RTE     & Runtime Environment\\
+RTOS    & Real-time operating system\\
+SM      & State manager\\
+SSS     & Shared Signal Store\\
+UTR     & Unit-test requirement\\
+WCET    & Worst-case execution time
+\end{tabular}
+}
+
+%=================================================================
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+% The style (Definitions/mdpi.bst) is set by mdpi.cls; a second \bibliographystyle is a BibTeX error.
+\bibliography{references}
+
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}

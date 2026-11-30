@@ -56,3 +56,21 @@ Target: Applied Sciences (`applsci`). Package: `Submission/upload/` (manuscript.
 Build: 18 pages, no LaTeX/BibTeX errors or warnings, no overfull boxes; the zip compiles standalone with pdflatex -> bibtex -> pdflatex x2.
 Not changed: Figure 8 layout (by request).
 Definitions/ updated to the MDPI template of 12 November 2026 (mdpi.cls v6.5a -> v6.5e; journalnames.tex updated; mdpi.bst and the other style files unchanged apart from line endings). Output: same text and page count, minor line-break shifts on a few pages.
+
+# CHANGELOG - Editor request "shared data" (2026-11-30)
+
+Request (Applied Sciences Editorial Office, 2026-11-30): clarify the term "shared data" (public dataset, repository, data shared between collaborators, or other) and state whether the data are available in a repository. Reply within 2 days by e-mail, CC applsci@mdpi.com.
+
+| File | Change |
+|---|---|
+| main.tex | Abstract: "shared data interface" -> "shared runtime data interface". |
+| main.tex | Data Availability Statement: no external, third-party, or public datasets were used; "shared runtime data" defined as signals exchanged between software tasks at runtime; source code of the case-study application in the GitLab repository eds_application (https://gitlab.com/heaven1925/eds_application); other data on request. |
+| sections/03-approach.tex | Lifecycle stage (5): "shared data interface" -> "shared runtime data interface". |
+| sections/03-approach.tex | P5 renamed "controlled shared runtime data"; definition added (signals exchanged in memory at runtime through the Shared Signal Store, Section 3.2) and a sentence stating that the term does not refer to an external or publicly available dataset. |
+| sections/07-discussion.tex | "ownership and consistency of shared data" -> "... of shared runtime data". |
+
+Not changed: "Shared Signal Store" (component name), figures, cover letter, IEEE version (`Output/LaTeX`).
+
+Tracked-changes PDF for the supervisor: `Revision/2026-11-30-shared-runtime-data/manuscript-changes.pdf` (deleted text red and struck through, new text blue). Generated with `latexdiff-so` against the submitted `Submission/upload/manuscript.tex` (commit 9ba739b), then `markup-cleanup.pl` (abstract marked by hand because latexdiff does not compare the preamble; renames shown as whole-phrase replacements; old data statement struck through).
+
+Build (MiKTeX, installed 2026-11-30): 18 pages; no errors, undefined references, overfull boxes, or BibTeX warnings; zip compiles standalone (pdflatex -> bibtex -> pdflatex x2). fancyhdr `\headheight` warnings come from the current fancyhdr release and are identical for the unmodified source.

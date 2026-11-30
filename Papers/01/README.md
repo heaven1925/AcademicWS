@@ -20,6 +20,15 @@ Son güncelleme: 2026-11-29
 ## 2. Güncel Durum
 
 - Makale MDPI SuSy üzerinden **gönderildi** (Kasım 2026).
+- **2026-11-30 editör talebi** (Rujaya Thanurak, Assistant Editor): "shared data" teriminin
+  anlamı ve verinin bir repository'de olup olmadığı soruldu; 2 gün içinde, e-postaya yanıt
+  olarak ve **applsci@mdpi.com CC'de** gönderilecek. Düzeltme yapıldı (bkz.
+  [CHANGELOG](Output/MDPI/CHANGELOG.md), 2026-11-30): "shared runtime data" + P5'te tanım +
+  Data Availability'de GitLab `eds_application` linki. Hoca için işaretli PDF:
+  `Output/MDPI/Revision/2026-11-30-shared-runtime-data/manuscript-changes.pdf`.
+  Repo 2026-11-30'da public yapıldı (doğrulandı, HTTP 200). İçinde kaynak kodun yanında
+  17 SystemView kaydı (`EDSRecords/*.SVdat`), test senaryoları ve değişken izleme kayıtları da
+  var; beyan kullanıcı kararıyla yalnızca kaynak koddan bahsediyor.
 - **Açık karar:** Danışmanın MDPI indirim kuponları var. Seçenekler:
   (a) kuponu mevcut gönderime uygulatmak: editoryal ofise (applsci@mdpi.com) "bu kupon
   uygulanabilir mi?" diye sorulacak; (b) geri çekip danışmanın hesabından yeniden göndermek.
@@ -65,15 +74,18 @@ Output/MDPI/Submission/upload/
 └─ CoverLetter/cover-letter.pdf → SuSy: cover letter
 ```
 
-Son doğrulama (2026-11-24): 18 sayfa; zip boş klasörde pdflatex → bibtex → pdflatex ×2 ile
-hatasız, tanımsız ref/cite, overfull hbox ve BibTeX uyarısı yok. MDPI sınıfı `mdpi.cls` v6.5e
-(12 Kasım 2026 şablonu); önceki v6.5a `templates/mdpi/old/` altında.
+Son doğrulama (2026-11-30, bu makinede MiKTeX ile): 18 sayfa; zip boş klasörde pdflatex →
+bibtex → pdflatex ×2 ile hatasız, tanımsız ref/cite, overfull hbox ve BibTeX uyarısı yok.
+Yeni MiKTeX'in güncel fancyhdr'ı her sayfada `\headheight is too small` uyarısı verir;
+değişiklikten önceki kaynakta da birebir aynı (mdpi.cls kaynaklı, zararsız). MDPI sınıfı
+`mdpi.cls` v6.5e (12 Kasım 2026 şablonu); önceki v6.5a `templates/mdpi/old/` altında.
 
 ## 5. Verilmiş Kararlar (değiştirmeden önce kullanıcıya sorun)
 
 - **Back matter:** Author Contributions (CRediT: A.E. kavram/yöntem/yazılım/doğrulama/taslak,
-  M.E. kavram/inceleme/süpervizyon); Funding: yok; IRB/Consent: not applicable; Data:
-  "available from the corresponding author upon reasonable request"; Acknowledgments: tez
+  M.E. kavram/inceleme/süpervizyon); Funding: yok; IRB/Consent: not applicable; Data
+  (2026-11-30): harici/kamuya açık veri seti yok + "shared runtime data" tanımı + uygulama
+  kaynak kodu GitLab `eds_application` + diğer veriler talep üzerine; Acknowledgments: tez
   beyanı + genel GenAI beyanı (araç adı yok); Conflicts: yok; Abbreviations listesi.
 - **Tez beyanı:** Giriş'te bir cümle, Acknowledgments'ta beyan, tezden uyarlanan 6 şeklin
   başlığında "Adapted from [9]" (Şekil 2, 4, 5, 6, 7, 8).
@@ -97,7 +109,7 @@ hatasız, tanımsız ref/cite, overfull hbox ve BibTeX uyarısı yok. MDPI sın�
 | Open peer review | Kullanıcı kararı (öneri: Yes) |
 | Funding | No |
 | Alternative journals | Electronics, Software, Vehicles (öneri) |
-| Data availability | Original data: Yes; public repo: No; template "Data available on request", metin makaleyle birebir |
+| Data availability | Original data: Yes; public repo: No; template "Data available on request", metin makaleyle birebir. **2026-11-30:** makaledeki beyan GitLab linkini içeriyor; editör SuSy formunu da güncellemek isterse public repo: Yes (GitLab, eds_application) |
 
 ## 7. Açık İşler
 
@@ -124,4 +136,7 @@ hatasız, tanımsız ref/cite, overfull hbox ve BibTeX uyarısı yok. MDPI sın�
 | İkinci `\bibliographystyle` | `mdpi.cls` stili kendisi tanımlar; `main.tex`'e eklemek BibTeX hatasıdır. |
 | MiKTeX bibtex exit kodu | Hata olsa da 0 dönebilir; `build.ps1` artık `.blg`'deki "---line N of file" satırlarını da okur. |
 | `Submission/` kilidi | Bir shell'in çalışma dizini oradaysa klasör silinemez; betik artık klasörü değil içini temizler. |
+| TeX bu makinede | MiKTeX 2026-11-30'da winget ile kullanıcıya kuruldu (`%LOCALAPPDATA%\Programs\MiKTeX`), eksik paketler otomatik kurulur (`[MPM]AutoInstall=1`). `build.ps1` bu konumu kendisi bulur. |
+| `mdpi-submission.ps1` derleme hatası | Betik derlemeden **önce** `Submission/` içini (upload dahil) boşaltır; derleme düşerse eski upload dosyaları `git restore` ile geri alınır. |
+| latexdiff | MiKTeX'teki `latexdiff.exe` Perl modülü `Algorithm::Diff` ister; `latexdiff-so.exe` kullanın. Preamble karşılaştırılmaz: MDPI'da `\abstract{}` preamble'da olduğu için özetteki değişiklik elle işaretlenmeli (bkz. `Revision/*/markup-cleanup.pl`). |
 | MDPI siteleri | mdpi.com ve blog.mdpi.com otomatik erişime 403 verir; şablon ve politika metinleri kullanıcıdan istenir. Crossref API erişilebilir. |
